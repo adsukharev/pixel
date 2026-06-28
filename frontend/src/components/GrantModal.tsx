@@ -1,12 +1,59 @@
-import { useGameState } from "../game/useGame";
+import { useEffect, useRef, useState } from "react";
+import { useController, useGameState } from "../game/useGame";
+
+const TARGET = 1000;
+const COUNT_MS = 1800; // duration of the $0 → $1,000 count-up
+const HOLD_MS = 3000; // let the funded account sit on screen before the quiz
+
+// easeOutCubic — fast start, gentle settle onto the target
+const ease = (t: number) => 1 - Math.pow(1 - t, 3);
+
+const money = (n: number) =>
+  "$" + n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
 /**
- * The reward card shown once the player accepts the bet: a $1,000 demo account.
- * "START TRADING" is the hand-off point into the actual trading game (TODO).
+ * Cutscene shown once the player accepts the bet: a fake investment account is
+ * funded, its balance counting up from $0 to $1,000. When the count finishes it
+ * automatically hands off into the onboarding quiz — there is no button.
  */
 export function GrantModal() {
-  const { granted } = useGameState();
-  if (!granted) return null;
+  const controller = useController();
+  const { granted, quiz } = useGameState();
+
+  const [amount, setAmount] = useState(0);
+  const [done, setDone] = useState(false);
+  const startedRef = useRef(false);
+
+  // count-up animation, kicked off once when the modal first appears
+  useEffect(() => {
+    if (!granted || quiz || startedRef.current) return;
+    startedRef.current = true;
+
+    let raf = 0;
+    let t0 = 0;
+    const step = (t: number) => {
+      if (!t0) t0 = t;
+      const p = Math.min((t - t0) / COUNT_MS, 1);
+      setAmount(TARGET * ease(p));
+      if (p < 1) {
+        raf = requestAnimationFrame(step);
+      } else {
+        setAmount(TARGET);
+        setDone(true);
+      }
+    };
+    raf = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(raf);
+  }, [granted, quiz]);
+
+  // once funded, hold a beat then hand off into the quiz
+  useEffect(() => {
+    if (!done) return;
+    const id = setTimeout(() => controller.startQuiz(), HOLD_MS);
+    return () => clearTimeout(id);
+  }, [done, controller]);
+
+  if (!granted || quiz) return null;
 
   return (
     <div style={{ position: "absolute", inset: 0, background: "rgba(5,6,10,.64)" }}>
@@ -26,23 +73,22 @@ export function GrantModal() {
           animation: "cardin .35s ease-out",
         }}
       >
-        <div style={{ fontFamily: "'Press Start 2P'", fontSize: "2.6cqw", color: "#e0a23b", letterSpacing: "0.12cqw" }}>DEMO ACCOUNT</div>
-        <div style={{ fontFamily: "'Press Start 2P'", fontSize: "6.4cqw", color: "#5fd07a", margin: "4.5cqw 0 1.5cqw", textShadow: "0 0.6cqw 0 rgba(0,0,0,.5)" }}>
-          $1,000.00
-        </div>
-        <div style={{ fontSize: "3.9cqw", color: "#cdbfa8", marginBottom: "6cqw", lineHeight: 1.4 }}>buying power · live market · fake money</div>
+        <div style={{ fontFamily: "'Press Start 2P'", fontSize: "2.6cqw", color: "#e0a23b", letterSpacing: "0.12cqw" }}>INVESTMENT ACCOUNT</div>
         <div
           style={{
-            display: "inline-block",
-            background: "#5fd07a",
-            color: "#0c2414",
             fontFamily: "'Press Start 2P'",
-            fontSize: "2.55cqw",
-            padding: "2.7cqw 3.4cqw",
-            boxShadow: "inset 0 0 0 0.45cqw #3fae5c, 0 0.7cqw 0 #2c7a40",
+            fontSize: "6.4cqw",
+            color: "#5fd07a",
+            margin: "4.5cqw 0 1.5cqw",
+            textShadow: "0 0.6cqw 0 rgba(0,0,0,.5)",
+            transform: done ? "scale(1.06)" : "scale(1)",
+            transition: "transform .25s ease-out",
           }}
         >
-          ▸ START TRADING
+          {money(amount)}
+        </div>
+        <div style={{ fontSize: "3.9cqw", color: "#cdbfa8", lineHeight: 1.4 }}>
+          {done ? "account funded · let's begin" : "funding your account…"}
         </div>
       </div>
     </div>

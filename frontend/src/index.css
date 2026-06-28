@@ -30,6 +30,14 @@
   box-sizing: border-box;
 }
 
+/* hide scrollbars on opt-in scroll regions (e.g. the quiz explanation) */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 html,
 body,
 #root {
@@ -40,7 +48,7 @@ body,
 }
 
 #root {
-  font-family: "Pixelify Sans", sans-serif;
+  font-family: "VT323", monospace;
 }
 
 /* ---- animation keyframes (shared by the canvas overlays) ---- */
@@ -60,6 +68,10 @@ body,
   0% { transform: translate(-50%, -46%) scale(0.93); }
   100% { transform: translate(-50%, -50%) scale(1); }
 }
+@keyframes cardpop {
+  0% { transform: scale(0.93); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
 @keyframes boxin {
   0% { transform: translateY(110%); }
   60% { transform: translateY(-3%); }
@@ -69,4 +81,12 @@ body,
   0% { transform: scale(0); }
   70% { transform: scale(1.15); }
   100% { transform: scale(1); }
+}
+@keyframes quizin {
+  0% { opacity: 0; transform: translateY(6%); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+@keyframes quizswap {
+  0% { opacity: 0; transform: translateX(7%); }
+  100% { opacity: 1; transform: translateX(0); }
 }

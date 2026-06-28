@@ -4,7 +4,9 @@ export type GamePhase =
   | "expanding" // canvas morphs from window to fullscreen
   | "exterior" // crane-up establishing shot of the tower
   | "intro" // interior; janitor mops, Chad & Jessica walk in
-  | "dialog"; // typed dialogue, advanced by tapping
+  | "dialog" // typed dialogue, advanced by tapping
+  | "walkout" // after the epilogue: everyone strides out of the office to the right
+  | "analyst"; // the new junior-analyst desk scene (your own desk beside Jessica's)
 
 /** A single line of the cutscene dialogue. */
 export interface ScriptLine {
@@ -59,6 +61,8 @@ export interface CharDrawOptions {
   x?: number;
   walk?: boolean;
   mopping?: boolean;
+  /** Override the cast's default propped mop (e.g. drop it in the new room). */
+  mop?: boolean;
 }
 
 /** Tunables exposed to the player (originally Claude Design editor props). */

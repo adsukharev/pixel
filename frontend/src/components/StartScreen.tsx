@@ -1,8 +1,8 @@
 import { useController, useGameState } from "../game/useGame";
 
 const BULLETS = [
-  "Trade stocks, ETFs and crypto",
-  "Survive crashes, beat the market",
+  "Trade stocks, ETFs and bonds",
+  "Survive crashes and inflation",
   "Get your investor profile",
 ];
 
@@ -23,51 +23,13 @@ export function StartScreen() {
         transition: "opacity .3s ease",
       }}
     >
-      {/* status bar */}
-      <div
-        style={{
-          position: "absolute",
-          top: 0,
-          left: 0,
-          right: 0,
-          height: "11cqw",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
-          padding: "0 6.5cqw",
-          color: "#000",
-          fontWeight: 680,
-          fontSize: "3.6cqw",
-        }}
-      >
-        <span>9:41</span>
-        <span style={{ display: "flex", alignItems: "center", gap: "1.6cqw" }}>
-          5G
-          <span style={{ display: "inline-flex", alignItems: "center" }}>
-            <span
-              style={{
-                width: "6cqw",
-                height: "3cqw",
-                border: "0.5cqw solid #000",
-                borderRadius: "0.8cqw",
-                display: "inline-block",
-                position: "relative",
-              }}
-            >
-              <span style={{ position: "absolute", inset: "0.5cqw", background: "#000", borderRadius: "0.2cqw" }} />
-            </span>
-            <span style={{ width: "0.6cqw", height: "1.3cqw", background: "#000", borderRadius: "0 0.4cqw 0.4cqw 0", marginLeft: "0.3cqw" }} />
-          </span>
-        </span>
-      </div>
-
       {/* content */}
       <div
         style={{
           position: "absolute",
           left: 0,
           right: 0,
-          top: "90cqw",
+          top: "84.5cqw",
           bottom: 0,
           display: "flex",
           flexDirection: "column",
@@ -76,9 +38,6 @@ export function StartScreen() {
         }}
       >
         <div>
-          <div style={{ display: "flex", alignItems: "center", gap: "1.2cqw", color: "#9747FF", fontWeight: 680, fontSize: "2.9cqw", letterSpacing: "0.16em" }}>
-            ▸ NEW GAME
-          </div>
           <div style={{ color: "#000", fontWeight: 680, fontSize: "7.4cqw", lineHeight: 1.06, letterSpacing: "-0.02em", marginTop: "2.4cqw" }}>
             From janitor to CEO
           </div>

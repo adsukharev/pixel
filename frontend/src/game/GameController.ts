@@ -1,10 +1,22 @@
 import { CANVAS_H, CANVAS_W, DEFAULT_PROPS, EXT_TOTAL, TIMING } from "./constants";
 import { now } from "./easing";
-import { SCRIPT } from "./script";
-import type { GamePhase, GameProps } from "./types";
+import { ANALYST_SCRIPT, EPILOGUES, SCRIPT } from "./script";
+import type { GamePhase, GameProps, ScriptLine } from "./types";
+import { clamp01, easeInOutQuad } from "./easing";
 import { drawChar, drawIndicator, drawSpot, introPos } from "./render/characters";
 import { drawExterior } from "./render/exterior";
-import { drawBackWall, drawCeiling, drawCooler, drawDesk, drawFloor, drawPlant } from "./render/room";
+import {
+  drawAnalystCeiling,
+  drawAnalystDesk,
+  drawAnalystFloor,
+  drawAnalystWall,
+  drawBackWall,
+  drawCeiling,
+  drawCooler,
+  drawDesk,
+  drawFloor,
+  drawPlant,
+} from "./render/room";
 import { createScene, type Scene } from "./render/scene";
 
 /** The React-visible game state (everything the DOM overlays render from). */
@@ -20,8 +32,15 @@ export interface GameState {
   done: boolean;
   /** Whether the player accepted the demo account (grant modal). */
   granted: boolean;
+  /** Whether the onboarding quiz screen is open (after "START TRADING"). */
+  quiz: boolean;
   /** Current floor shown in the exterior HUD (1–41). */
   extFloor: number;
+  /**
+   * When set, the office-scene dialogue plays an {@link EPILOGUES} script at
+   * this index (the player's portfolio pick) instead of the main {@link SCRIPT}.
+   */
+  epilogue: number | null;
 }
 
 const INITIAL_STATE: GameState = {
@@ -31,7 +50,9 @@ const INITIAL_STATE: GameState = {
   typing: true,
   done: false,
   granted: false,
+  quiz: false,
   extFloor: 1,
+  epilogue: null,
 };
 
 type Listener = () => void;
@@ -60,6 +81,7 @@ export class GameController {
   private dialogT0 = 0;
   private hopT = -1;
   private dialogStarted = false;
+  private walkoutT0 = Infinity;
 
   private typeTimer: ReturnType<typeof setInterval> | null = null;
 
@@ -114,12 +136,65 @@ export class GameController {
   /** Tap anywhere on the stage. */
   stageTap(): void {
     if (this.state.phase === "start") this.startGame();
-    else if (this.state.phase === "dialog") this.advance();
+    else if (this.state.phase === "dialog" || this.state.phase === "analyst") this.advance();
   }
 
   /** Accept the demo account (the dialogue CTA). */
   accept(): void {
     this.setState({ granted: true });
+  }
+
+  /** Open the onboarding quiz (the grant modal's "START TRADING" button). */
+  startQuiz(): void {
+    this.setState({ quiz: true });
+  }
+
+  /** The dialogue script currently driving the active scene. */
+  private get activeScript(): ScriptLine[] {
+    if (this.state.phase === "analyst") return ANALYST_SCRIPT;
+    if (this.state.epilogue != null) return EPILOGUES[this.state.epilogue];
+    return SCRIPT;
+  }
+
+  /**
+   * Return from the result graph to the office scene and play the epilogue for
+   * the player's portfolio pick (the second decision).
+   */
+  startEpilogue(choice: number): void {
+    this.hopT = now();
+    this.setState({
+      quiz: false,
+      granted: false,
+      phase: "dialog",
+      epilogue: choice,
+      lineIndex: 0,
+      typed: 0,
+      typing: true,
+      done: false,
+    });
+    this.startTyping(0);
+  }
+
+  /** Everyone leaves the office; the new-room scene follows automatically. */
+  private startWalkout(): void {
+    if (this.typeTimer) clearInterval(this.typeTimer);
+    this.walkoutT0 = now();
+    this.setState({ phase: "walkout", typing: false, done: false });
+  }
+
+  /** The junior-analyst desk scene — your own desk beside Jessica's. */
+  private startAnalyst(): void {
+    this.hopT = now();
+    this.setState({ phase: "analyst", lineIndex: 0, typed: 0, typing: true, done: false });
+    this.startTyping(0);
+  }
+
+  /** Dev-only: jump straight into a later scene for quick iteration. */
+  devJump(scene: "epilogue" | "analyst", choice = 3): void {
+    if (this.typeTimer) clearInterval(this.typeTimer);
+    this.dialogStarted = true;
+    if (scene === "epilogue") this.startEpilogue(choice);
+    else this.startAnalyst();
   }
 
   // ---------------------------------------------------------------- phase machine
@@ -134,6 +209,8 @@ export class GameController {
       this.setState({ phase: "intro" });
     } else if (phase === "intro" && !this.dialogStarted && t - this.introT0 >= TIMING.INTRO_TOTAL) {
       this.startDialog();
+    } else if (phase === "walkout" && t - this.walkoutT0 >= TIMING.WALKOUT_DUR) {
+      this.startAnalyst();
     }
   }
 
@@ -148,25 +225,30 @@ export class GameController {
 
   private advance(): void {
     if (this.state.granted || this.state.done) return;
-    const cur = SCRIPT[this.state.lineIndex];
+    const script = this.activeScript;
+    const cur = script[this.state.lineIndex];
     if (this.state.typing) {
       if (this.typeTimer) clearInterval(this.typeTimer);
       this.setState({ typed: cur.text.length, typing: false });
       return;
     }
-    if (this.state.lineIndex < SCRIPT.length - 1) {
+    if (this.state.lineIndex < script.length - 1) {
       const ni = this.state.lineIndex + 1;
       this.hopT = now();
       this.setState({ lineIndex: ni, typed: 0, typing: true });
       this.startTyping(ni);
+    } else if (this.state.phase === "dialog" && this.state.epilogue != null) {
+      // end of the epilogue → "Now come with me." → everyone walks out
+      this.startWalkout();
     } else {
+      // end of the main intro dialogue (CTA) or the analyst scene (end card)
       this.setState({ done: true });
     }
   }
 
   private startTyping(idx: number): void {
     if (this.typeTimer) clearInterval(this.typeTimer);
-    const text = SCRIPT[idx].text;
+    const text = this.activeScript[idx].text;
     const sp = this.props.textSpeed;
     let i = 0;
     this.typeTimer = setInterval(() => {
@@ -197,7 +279,12 @@ export class GameController {
       return;
     }
 
-    // ---- interior ----
+    if (phase === "analyst") {
+      this.drawAnalyst(ctx, t);
+      return;
+    }
+
+    // ---- office interior (intro / dialog / walkout) ----
     drawCeiling(ctx);
     drawBackWall(ctx, this.scene);
     drawFloor(ctx);
@@ -207,16 +294,50 @@ export class GameController {
 
     const dialog = phase === "dialog" && !this.state.granted;
     const ip = introPos(phase, this.introT0, t);
-    const active = dialog ? SCRIPT[this.state.lineIndex].who : null;
-    const frame = { phase, lineIndex: this.state.lineIndex, granted: this.state.granted, t, hopT: this.hopT, introT0: this.introT0 };
+    const active = dialog ? this.activeScript[this.state.lineIndex].who : null;
+    const frame = { phase, lineIndex: this.state.lineIndex, granted: this.state.granted, activeWho: active, t, hopT: this.hopT, introT0: this.introT0 };
 
     if (dialog && this.props.focusSpot && active) drawSpot(ctx, active);
-    drawChar(ctx, "marcus", { mopping: phase === "intro" }, frame);
-    drawChar(ctx, "chad", { x: ip.chadX, walk: ip.walkChad }, frame);
-    drawChar(ctx, "jessica", { x: ip.jessX, walk: ip.walkJess }, frame);
+    if (phase === "walkout") {
+      // everyone strides out to the right, Jessica leading
+      const wp = easeInOutQuad(clamp01((t - this.walkoutT0) / TIMING.WALKOUT_DUR));
+      const exit = (x0: number) => Math.round(x0 + wp * (360 - x0));
+      const walking = wp < 1;
+      drawChar(ctx, "marcus", { x: exit(26), walk: walking }, frame);
+      drawChar(ctx, "chad", { x: exit(106), walk: walking }, frame);
+      drawChar(ctx, "jessica", { x: exit(196), walk: walking }, frame);
+    } else {
+      drawChar(ctx, "marcus", { mopping: phase === "intro" }, frame);
+      drawChar(ctx, "chad", { x: ip.chadX, walk: ip.walkChad }, frame);
+      drawChar(ctx, "jessica", { x: ip.jessX, walk: ip.walkJess }, frame);
+    }
     if (dialog && active) drawIndicator(ctx, active, t);
 
-    // vignette
+    this.drawVignette(ctx);
+  }
+
+  /** The junior-analyst desk scene: a trading floor, your own desk beside Jessica's. */
+  private drawAnalyst(ctx: CanvasRenderingContext2D, t: number): void {
+    drawAnalystCeiling(ctx);
+    drawAnalystWall(ctx, t);
+    drawAnalystFloor(ctx);
+    drawAnalystDesk(ctx, this.props.crtGlow, t);
+
+    // Jessica walks you in on the left; Chad heckles from across the floor (right).
+    const POS: Record<string, number> = { jessica: 64, marcus: 144, chad: 224 };
+    const active = this.activeScript[this.state.lineIndex].who;
+    const frame = { phase: "analyst" as const, lineIndex: this.state.lineIndex, granted: false, activeWho: active, t, hopT: this.hopT, introT0: this.introT0 };
+
+    if (this.props.focusSpot) drawSpot(ctx, active, POS[active]);
+    drawChar(ctx, "chad", { x: POS.chad }, frame);
+    drawChar(ctx, "marcus", { x: POS.marcus, mop: false }, frame); // the mop's gone now
+    drawChar(ctx, "jessica", { x: POS.jessica }, frame);
+    drawIndicator(ctx, active, t, POS[active]);
+
+    this.drawVignette(ctx);
+  }
+
+  private drawVignette(ctx: CanvasRenderingContext2D): void {
     const vg = ctx.createRadialGradient(135, 250, 60, 135, 270, 280);
     vg.addColorStop(0, "rgba(0,0,0,0)");
     vg.addColorStop(1, "rgba(8,5,2,0.5)");

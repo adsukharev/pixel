@@ -1,10 +1,12 @@
-import { useMemo } from "react";
+import { useEffect, useMemo } from "react";
 import { GameController } from "./game/GameController";
 import { GameContext, useGameState } from "./game/useGame";
 import { DialogBox } from "./components/DialogBox";
+import { EndCard } from "./components/EndCard";
 import { GameStage } from "./components/GameStage";
 import { GrantModal } from "./components/GrantModal";
 import { Hud } from "./components/Hud";
+import { Quiz } from "./components/Quiz";
 import { StartScreen } from "./components/StartScreen";
 
 /** The 9:16 phone frame everything is composed inside. */
@@ -33,12 +35,35 @@ function PhoneFrame() {
       <Hud />
       <DialogBox />
       <GrantModal />
+      <Quiz />
+      <EndCard />
     </div>
   );
 }
 
 export default function App() {
   const controller = useMemo(() => new GameController(), []);
+
+  // dev hotkeys: jump straight into later scenes for quick iteration.
+  //   A → junior-analyst room · 1–4 → epilogue for that portfolio pick
+  //   also ?scene=analyst or ?scene=epilogue&choice=3 in the URL
+  useEffect(() => {
+    if (!import.meta.env.DEV) return;
+    const params = new URLSearchParams(window.location.search);
+    const scene = params.get("scene");
+    if (scene === "analyst") controller.devJump("analyst");
+    else if (scene === "epilogue") controller.devJump("epilogue", Number(params.get("choice")) || 3);
+
+    const onKey = (e: KeyboardEvent) => {
+      const k = e.key.toLowerCase();
+      if (k === "a") controller.devJump("analyst");
+      else if (k >= "1" && k <= "4") controller.devJump("epilogue", Number(k) - 1);
+      else return;
+      e.preventDefault();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [controller]);
 
   return (
     <GameContext.Provider value={controller}>
@@ -50,7 +75,7 @@ export default function App() {
           alignItems: "center",
           justifyContent: "center",
           background: "#0a0807",
-          fontFamily: "'Pixelify Sans', sans-serif",
+          fontFamily: "'VT323', monospace",
         }}
       >
         <PhoneFrame />

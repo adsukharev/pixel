@@ -1,19 +1,24 @@
-import { plateFor, SCRIPT } from "../game/script";
+import { ANALYST_SCRIPT, EPILOGUES, plateFor, SCRIPT } from "../game/script";
 import { useController, useGameState } from "../game/useGame";
 
 /** The bottom dialogue box: speaker plate, typed text, advance arrow, and CTA. */
 export function DialogBox() {
   const controller = useController();
-  const { phase, lineIndex, typed, typing, done, granted } = useGameState();
+  const { phase, lineIndex, typed, typing, done, granted, epilogue } = useGameState();
 
-  if (phase !== "dialog" || granted) return null;
+  if (granted) return null;
+  if (phase !== "dialog" && phase !== "analyst") return null;
+  // the analyst scene's last beat hands off to the full-screen end card
+  if (phase === "analyst" && done) return null;
 
-  const cur = SCRIPT[lineIndex];
+  const script = phase === "analyst" ? ANALYST_SCRIPT : epilogue != null ? EPILOGUES[epilogue] : SCRIPT;
+  const cur = script[lineIndex];
   const plate = plateFor(cur.who);
   const body = cur.text.slice(0, typed);
 
   return (
     <div
+      onClick={() => controller.stageTap()}
       style={{
         position: "absolute",
         left: "3.5cqw",
@@ -26,6 +31,7 @@ export function DialogBox() {
         boxSizing: "border-box",
         padding: "6.2cqw 5cqw 4.5cqw",
         animation: "boxin .42s cubic-bezier(.34,1.56,.64,1) both",
+        cursor: "pointer",
       }}
     >
       <div
@@ -80,7 +86,7 @@ export function DialogBox() {
         </div>
       )}
 
-      {done && (
+      {done && phase === "dialog" && epilogue == null && (
         <div
           onClick={(e) => {
             e.stopPropagation();

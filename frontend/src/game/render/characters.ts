@@ -1,7 +1,6 @@
 import { CAST } from "../cast";
 import { TIMING } from "../constants";
 import { clamp01, easeInOutQuad } from "../easing";
-import { SCRIPT } from "../script";
 import type { CharDrawOptions, GamePhase } from "../types";
 
 type Ctx = CanvasRenderingContext2D;
@@ -11,6 +10,8 @@ export interface CharFrame {
   phase: GamePhase;
   lineIndex: number;
   granted: boolean;
+  /** Cast key of the speaker on the current line, or null when not in dialogue. */
+  activeWho: string | null;
   /** Wall-clock seconds (performance.now()/1000). */
   t: number;
   /** When the current speaker last "hopped" (line change). */
@@ -47,8 +48,8 @@ export function introPos(phase: GamePhase, introT0: number, t: number): IntroPos
 export function drawChar(ctx: Ctx, key: string, opts: CharDrawOptions, frame: CharFrame): void {
   const c = CAST[key];
   const t = frame.t;
-  const dialog = frame.phase === "dialog" && !frame.granted;
-  const active = dialog && SCRIPT[frame.lineIndex].who === key;
+  const dialog = (frame.phase === "dialog" || frame.phase === "analyst") && !frame.granted;
+  const active = dialog && frame.activeWho === key;
   const walk = !!opts.walk;
   const mopping = !!opts.mopping;
   const s = c.s;
@@ -164,17 +165,17 @@ export function drawChar(ctx: Ctx, key: string, opts: CharDrawOptions, frame: Ch
     ctx.beginPath();
     ctx.ellipse(mx, my + 2, s * 3.6, s * 1.2, 0, 0, 6.2832);
     ctx.fill();
-  } else if (o.mop) {
+  } else if (opts.mop != null ? opts.mop : o.mop) {
     P(13, 3, 1, 20, "#6f4f2c");
     P(11, 1, 5, 3, "#d9d2bd");
     P(11, 3, 5, 2, "#c2b9a2");
   }
 }
 
-/** Warm spotlight cast on the active speaker. */
-export function drawSpot(ctx: Ctx, key: string): void {
+/** Warm spotlight cast on the active speaker (at `ox`, defaulting to its resting x). */
+export function drawSpot(ctx: Ctx, key: string, ox = CAST[key].x): void {
   const c = CAST[key];
-  const cx = c.x + 8 * c.s;
+  const cx = ox + 8 * c.s;
   const cy = c.feetY - 13 * c.s;
   ctx.save();
   ctx.globalCompositeOperation = "lighter";
@@ -186,10 +187,10 @@ export function drawSpot(ctx: Ctx, key: string): void {
   ctx.restore();
 }
 
-/** Bouncing arrow marking who is currently speaking. */
-export function drawIndicator(ctx: Ctx, key: string, t: number): void {
+/** Bouncing arrow marking who is currently speaking (at `ox`, defaulting to its resting x). */
+export function drawIndicator(ctx: Ctx, key: string, t: number, ox = CAST[key].x): void {
   const c = CAST[key];
-  const cx = Math.round(c.x + 8 * c.s);
+  const cx = Math.round(ox + 8 * c.s);
   const by = Math.round(c.feetY - 28 * c.s - 7 - Math.abs(Math.sin(t * 4)) * 3);
   ctx.fillStyle = c.pal.accent;
   ctx.fillRect(cx - 3, by, 7, 1);

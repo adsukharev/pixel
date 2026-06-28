@@ -21,6 +21,8 @@ export const TIMING = {
   EXT_CLIMB: 5.2,
   /** arrive at floor 41. */
   EXT_HOLD1: 1.2,
+  /** everyone strides out of the office before the new-room scene. */
+  WALKOUT_DUR: 2.0,
 } as const;
 
 /** Total time spent in the `exterior` phase. */

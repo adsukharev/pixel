@@ -26,12 +26,12 @@ export function GameStage() {
   const startMode = phase === "start";
 
   const windowed: React.CSSProperties = startMode
-    ? { left: "5cqw", top: "10cqw", width: "90cqw", height: "78cqw", borderRadius: "4.6cqw" }
+    ? { left: "5cqw", top: "4.5cqw", width: "90cqw", height: "78cqw", borderRadius: "4.6cqw" }
     : { left: "0cqw", top: "0cqw", width: "100cqw", height: "177.78cqw", borderRadius: "0cqw" };
 
   return (
     <div
-      onClick={() => controller.stageTap()}
+      onClick={() => controller.startGame()}
       style={{
         position: "absolute",
         overflow: "hidden",
