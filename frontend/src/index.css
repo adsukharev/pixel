@@ -1,0 +1,72 @@
+/* ---- Trade Republic display font (used by the start / onboarding UI) ---- */
+@font-face {
+  font-family: "TR Sans Display";
+  src: url("/fonts/TradeRepublicSansDisplay-500.ttf") format("truetype");
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "TR Sans Display";
+  src: url("/fonts/TradeRepublicSansDisplay-580.ttf") format("truetype");
+  font-weight: 580;
+  font-display: swap;
+}
+@font-face {
+  font-family: "TR Sans Display";
+  src: url("/fonts/TradeRepublicSansDisplay-680.ttf") format("truetype");
+  font-weight: 680;
+  font-display: swap;
+}
+@font-face {
+  font-family: "TR Sans Display";
+  src: url("/fonts/TradeRepublicSansDisplay-740.ttf") format("truetype");
+  font-weight: 740;
+  font-display: swap;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: #0a0807;
+}
+
+#root {
+  font-family: "Pixelify Sans", sans-serif;
+}
+
+/* ---- animation keyframes (shared by the canvas overlays) ---- */
+@keyframes blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+@keyframes pressblink {
+  0%, 55% { opacity: 1; }
+  56%, 100% { opacity: 0.15; }
+}
+@keyframes ctapulse {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-0.8cqw); }
+}
+@keyframes cardin {
+  0% { transform: translate(-50%, -46%) scale(0.93); }
+  100% { transform: translate(-50%, -50%) scale(1); }
+}
+@keyframes boxin {
+  0% { transform: translateY(110%); }
+  60% { transform: translateY(-3%); }
+  100% { transform: translateY(0); }
+}
+@keyframes platepop {
+  0% { transform: scale(0); }
+  70% { transform: scale(1.15); }
+  100% { transform: scale(1); }
+}

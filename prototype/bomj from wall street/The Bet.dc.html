@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&amp;family=Pixelify+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+  @font-face{font-family:'TR Sans Display';src:url('fonts/TradeRepublicSansDisplay-500.ttf') format('truetype');font-weight:500;font-display:swap;}
+  @font-face{font-family:'TR Sans Display';src:url('fonts/TradeRepublicSansDisplay-580.ttf') format('truetype');font-weight:580;font-display:swap;}
+  @font-face{font-family:'TR Sans Display';src:url('fonts/TradeRepublicSansDisplay-680.ttf') format('truetype');font-weight:680;font-display:swap;}
+  @font-face{font-family:'TR Sans Display';src:url('fonts/TradeRepublicSansDisplay-740.ttf') format('truetype');font-weight:740;font-display:swap;}
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;height:100%;background:#0a0807;}
+  @keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+  @keyframes pressblink{0%,55%{opacity:1}56%,100%{opacity:0.15}}
+  @keyframes ctapulse{0%,100%{transform:translateY(0)}50%{transform:translateY(-0.8cqw)}}
+  @keyframes cardin{0%{transform:translate(-50%,-46%) scale(.93)}100%{transform:translate(-50%,-50%) scale(1)}}
+  @keyframes boxin{0%{transform:translateY(110%)}60%{transform:translateY(-3%)}100%{transform:translateY(0)}}
+  @keyframes platepop{0%{transform:scale(0)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+</style>
+</helmet>
+<div style="position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#0a0807;font-family:'Pixelify Sans',sans-serif;">
+  <div style="position:relative;width:min(100vw,56.25dvh);aspect-ratio:9/16;container-type:size;overflow:hidden;background:{{ frameBg }};box-shadow:0 0 50px rgba(0,0,0,.7);user-select:none;-webkit-tap-highlight-color:transparent;">
+
+    <sc-if value="{{ startMode }}" hint-placeholder-val="{{ true }}">
+      <div style="position:absolute;inset:0;font-family:'TR Sans Display',sans-serif;opacity:{{ uiOpacity }};">
+        <div style="position:absolute;top:0;left:0;right:0;height:11cqw;display:flex;align-items:center;justify-content:space-between;padding:0 6.5cqw;color:#000;font-weight:680;font-size:3.6cqw;">
+          <span>9:41</span>
+          <span style="display:flex;align-items:center;gap:1.6cqw;">5G
+            <span style="display:inline-flex;align-items:center;"><span style="width:6cqw;height:3cqw;border:0.5cqw solid #000;border-radius:0.8cqw;display:inline-block;position:relative;"><span style="position:absolute;inset:0.5cqw;background:#000;border-radius:0.2cqw;"></span></span><span style="width:0.6cqw;height:1.3cqw;background:#000;border-radius:0 0.4cqw 0.4cqw 0;margin-left:0.3cqw;"></span></span>
+          </span>
+        </div>
+        <div style="position:absolute;left:0;right:0;top:90cqw;bottom:0;display:flex;flex-direction:column;justify-content:space-between;padding:1.5cqw 5.5cqw 4.5cqw;">
+          <div>
+            <div style="display:flex;align-items:center;gap:1.2cqw;color:#9747FF;font-weight:680;font-size:2.9cqw;letter-spacing:0.16em;">▸ NEW GAME</div>
+            <div style="color:#000;font-weight:680;font-size:7.4cqw;line-height:1.06;letter-spacing:-0.02em;margin-top:2.4cqw;">From janitor to CEO</div>
+            <div style="color:#8C939C;font-weight:500;font-size:3.6cqw;line-height:1.42;margin-top:2.6cqw;">Learn how to invest by playing. Climb from the mailroom to the corner office — one trade at a time.</div>
+            <div style="margin-top:3.4cqw;">
+              <div style="display:flex;align-items:center;gap:3cqw;padding:2.4cqw 0;border-bottom:0.25cqw solid #F4F3F3;">
+                <span style="flex:none;width:5.8cqw;height:5.8cqw;border-radius:1.6cqw;background:#02CA50;color:#fff;font-weight:680;font-size:3cqw;display:flex;align-items:center;justify-content:center;">1</span>
+                <span style="flex:1;color:#1a1a1a;font-weight:580;font-size:3.7cqw;">Trade stocks, ETFs and crypto</span>
+                <span style="color:#BCC2CA;font-size:3.6cqw;">›</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:3cqw;padding:2.4cqw 0;border-bottom:0.25cqw solid #F4F3F3;">
+                <span style="flex:none;width:5.8cqw;height:5.8cqw;border-radius:1.6cqw;background:#02CA50;color:#fff;font-weight:680;font-size:3cqw;display:flex;align-items:center;justify-content:center;">2</span>
+                <span style="flex:1;color:#1a1a1a;font-weight:580;font-size:3.7cqw;">Survive crashes, beat the market</span>
+                <span style="color:#BCC2CA;font-size:3.6cqw;">›</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:3cqw;padding:2.4cqw 0;">
+                <span style="flex:none;width:5.8cqw;height:5.8cqw;border-radius:1.6cqw;background:#02CA50;color:#fff;font-weight:680;font-size:3cqw;display:flex;align-items:center;justify-content:center;">3</span>
+                <span style="flex:1;color:#1a1a1a;font-weight:580;font-size:3.7cqw;">Get your investor profile</span>
+                <span style="color:#BCC2CA;font-size:3.6cqw;">›</span>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div onClick="{{ onStart }}" style="height:13.5cqw;border-radius:7cqw;background:#000;color:#fff;font-weight:680;font-size:4.2cqw;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .12s ease;" style-active="transform:scale(0.97)">Start game</div>
+            <div style="text-align:center;color:#BCC2CA;font-weight:500;font-size:3cqw;margin-top:3cqw;">Takes about 5&nbsp;minutes · No real money</div>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+
+    <div onClick="{{ onStageTap }}" style="{{ winStyle }}">
+      <canvas ref="{{ canvasRef }}" width="270" height="480" style="{{ canvasStyle }}"></canvas>
+      <sc-if value="{{ startMode }}" hint-placeholder-val="{{ true }}">
+        <div style="position:absolute;inset:0;pointer-events:none;font-family:'Press Start 2P';opacity:{{ ovOpacity }};">
+          <div style="position:absolute;top:4cqw;left:4.5cqw;font-size:2.3cqw;letter-spacing:0.06cqw;color:#5fd07a;text-shadow:0 0.3cqw 0 rgba(0,0,0,.7);">LVL 1 · JANITOR</div>
+          <div style="position:absolute;left:0;right:0;top:30%;text-align:center;color:#f4efe2;font-size:7.4cqw;line-height:1.25;letter-spacing:0.1cqw;text-shadow:0 0.7cqw 0 rgba(0,0,0,.6);">WALL ST.<br>TYCOON</div>
+          <div style="position:absolute;left:0;right:0;bottom:8cqw;text-align:center;color:#5fd07a;font-size:3.3cqw;letter-spacing:0.12cqw;text-shadow:0 0.4cqw 0 rgba(0,0,0,.6);animation:pressblink 1.1s steps(1) infinite;">PRESS START</div>
+        </div>
+      </sc-if>
+    </div>
+
+
+    <sc-if value="{{ showOffice }}" hint-placeholder-val="{{ false }}">
+      <div style="position:absolute;top:2.6cqw;left:3.6cqw;font-family:'Press Start 2P';font-size:2.05cqw;letter-spacing:0.1cqw;color:rgba(245,238,224,.78);text-shadow:0 0.3cqw 0 rgba(0,0,0,.8);pointer-events:none;">MERIDIAN CAPITAL · 41F</div>
+    </sc-if>
+
+    <sc-if value="{{ extMode }}" hint-placeholder-val="{{ true }}">
+      <div style="position:absolute;top:4cqw;left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:1.4cqw;pointer-events:none;font-family:'Press Start 2P';text-shadow:0 0.3cqw 0 rgba(0,0,0,.8);">
+        <div style="font-size:2.05cqw;letter-spacing:0.18cqw;color:rgba(245,238,224,.72);">MERIDIAN CAPITAL</div>
+        <div style="display:flex;align-items:center;gap:1.6cqw;">
+          <span style="color:#e0a23b;font-size:2.2cqw;animation:blink 0.7s steps(1) infinite;">&#9650;</span>
+          <span style="font-size:4.4cqw;color:#f0e7d6;letter-spacing:0.1cqw;">FL {{ extFloor }}</span>
+          <span style="color:#e0a23b;font-size:2.2cqw;animation:blink 0.7s steps(1) infinite;">&#9650;</span>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ showDialog }}" hint-placeholder-val="{{ false }}">
+      <div style="position: absolute; left: 3.5cqw; right: 3.5cqw; bottom: 3.5cqw; height: 30%; background: #2b2218; border: 1cqw solid #120d08; box-shadow: inset 0 0 0 0.6cqw #4d3d2c, inset 0 0 0 1.1cqw #2b2218, 0 0.8cqw 0 rgba(0,0,0,.5); box-sizing: border-box; padding: 6.2cqw 5cqw 4.5cqw; transform: {{ boxTransform }}">
+        <div style="position:absolute;top:-3cqw;left:5cqw;background:{{ plateBg }};color:{{ plateFg }};font-family:'Press Start 2P';font-size:2.7cqw;padding:1.7cqw 2.6cqw;box-shadow:inset 0 0 0 0.45cqw {{ plateMid }}, 0 0.6cqw 0 {{ plateDark }};letter-spacing:0.05cqw;transform-origin:left bottom;transform:{{ plateTransform }};">{{ speaker }}</div>
+        <div style="font-size:4.9cqw;line-height:1.5;color:#f0e7d6;text-shadow:0 0.3cqw 0 rgba(0,0,0,.45);min-height:15cqw;">{{ body }}<span style="display:inline-block;width:1.4cqw;height:4.4cqw;background:#f0e7d6;margin-left:0.7cqw;transform:translateY(0.6cqw);animation:blink 1s steps(1) infinite;"></span></div>
+        <sc-if value="{{ showArrow }}" hint-placeholder-val="{{ false }}">
+          <div style="position:absolute;bottom:2.4cqw;right:4cqw;color:#e0a23b;font-size:5cqw;line-height:1;animation:blink 0.9s steps(1) infinite;text-shadow:0 0.4cqw 0 rgba(0,0,0,.5);pointer-events:none;">▼</div>
+        </sc-if>
+        <sc-if value="{{ showCTA }}" hint-placeholder-val="{{ false }}">
+          <div onClick="{{ onAccept }}" style="position:absolute;bottom:3cqw;right:4cqw;background:#e0a23b;color:#3a2208;font-family:'Press Start 2P';font-size:2.45cqw;padding:2.3cqw 3cqw;box-shadow:inset 0 0 0 0.45cqw #b67f22, 0 0.7cqw 0 #7e5614;animation:ctapulse 1.1s ease-in-out infinite;cursor:pointer;">TAKE THE ACCOUNT ▸</div>
+        </sc-if>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ granted }}" hint-placeholder-val="{{ false }}">
+      <div style="position:absolute;inset:0;background:rgba(5,6,10,.64);">
+        <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:76%;background:#2b2218;border:1cqw solid #120d08;box-shadow:inset 0 0 0 0.6cqw #4d3d2c, 0 1cqw 0 rgba(0,0,0,.55);box-sizing:border-box;padding:7cqw 5cqw 6cqw;text-align:center;animation:cardin .35s ease-out;">
+          <div style="font-family:'Press Start 2P';font-size:2.6cqw;color:#e0a23b;letter-spacing:0.12cqw;">DEMO ACCOUNT</div>
+          <div style="font-family:'Press Start 2P';font-size:6.4cqw;color:#5fd07a;margin:4.5cqw 0 1.5cqw;text-shadow:0 0.6cqw 0 rgba(0,0,0,.5);">$1,000.00</div>
+          <div style="font-size:3.9cqw;color:#cdbfa8;margin-bottom:6cqw;line-height:1.4;">buying power · live market · fake money</div>
+          <div style="display:inline-block;background:#5fd07a;color:#0c2414;font-family:'Press Start 2P';font-size:2.55cqw;padding:2.7cqw 3.4cqw;box-shadow:inset 0 0 0 0.45cqw #3fae5c, 0 0.7cqw 0 #2c7a40;">▸ START TRADING</div>
+        </div>
+      </div>
+    </sc-if>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:390,&quot;height&quot;:760},&quot;textSpeed&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:26,&quot;min&quot;:8,&quot;max&quot;:60,&quot;step&quot;:2,&quot;unit&quot;:&quot;ms&quot;,&quot;section&quot;:&quot;Dialogue&quot;,&quot;tsType&quot;:&quot;number&quot;},&quot;focusSpot&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;section&quot;:&quot;Scene&quot;,&quot;tsType&quot;:&quot;boolean&quot;},&quot;crtGlow&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;section&quot;:&quot;Scene&quot;,&quot;tsType&quot;:&quot;boolean&quot;}}">
+class Component extends DCLogic {
+  constructor(props){
+    super(props);
+    this._cv = null;
+    this.setCanvas = (el)=>{ this._cv = el; };
+    this.state = { phase:'start', lineIndex:0, typed:0, typing:true, done:false, granted:false };
+    this.hopT = -1;
+    this.EXP_DUR = 0.72;   // window → fullscreen expand
+    this.INTRO_A = 2.2;    // janitor mops alone
+    this.INTRO_W = 2.6;    // walk-in duration
+    this.INTRO_TOTAL = 5.7;
+    // ---- exterior establishing shot ----
+    this.EXT_HOLD0 = 1.0;  // sit at street
+    this.EXT_CLIMB = 5.2;  // crane up
+    this.EXT_HOLD1 = 1.2;  // arrive at 41
+    this.EXT_TOTAL = this.EXT_HOLD0 + this.EXT_CLIMB + this.EXT_HOLD1;
+    this.FH=22; this.ROOFH=36; this.FLOORS=41; this.COLS=6;
+    this.FACX0=58; this.FACX1=212;
+    this.STREET = this.ROOFH + this.FLOORS*this.FH; // strip-y of street top
+    this.SCROLL0 = this.STREET - 395;               // start framing (more tower visible above plaza)
+    this.SCROLL1 = 0;                               // end framing (roof + floor 41)
+    this._extFloor = 1;
+
+    this.script = [
+      {who:'chad',    name:'CHAD',    text:"Hey, mop jockey \u2014 watch the cables. Some of us actually move money around here."},
+      {who:'marcus',  name:'YOU',  text:"Move it? Hand me a stake and I'd run circles around you suits."},
+      {who:'chad',    name:'CHAD',    text:"Ha! You'd torch the whole account inside a week. Guaranteed."},
+      {who:'chad',    name:'CHAD',    text:"Tell you what \u2014 I'll bet my entire bonus you blow it by Friday."},
+      {who:'jessica', name:'JESSICA', text:"Chad. Sit down."},
+      {who:'jessica', name:'JESSICA', text:"...Actually \u2014 don't. Let's make this real."},
+      {who:'marcus',  name:'YOU',  text:"Wait. You're serious?"},
+      {who:'jessica', name:'JESSICA', text:"A demo account. Live market, fake money. Show us what you've got."},
+      {who:'chad',    name:'CHAD',    text:"Fine. Easiest bonus I'll ever keep."},
+      {who:'marcus',  name:'YOU',  text:"Hand it over. Let's see who's really dreaming."}
+    ];
+
+    const P = (skin,skinSh,hair,suit,suitSh,shirt,tie,pants,shoe,accent)=>({skin,skinSh,hair,suit,suitSh,shirt,tie,pants,shoe,accent});
+    this.PAL = {
+      marcus:  P('#edcaa6','#cfa67f','#4a3826','#5b626b','#454b53','#5b626b',null,'#5b626b','#2a241d','#e6a83c'),
+      chad:    P('#ecc09c','#d09e74','#d9c069','#2b3140','#1e232e','#eef1f6','#a83229','#2b3140','#14151a','#d24a44'),
+      jessica: P('#e6b48f','#cb946d','#bcbfc6','#36323d','#28252e','#ddd2c4',null,'#36323d','#191620','#b7a7cf')
+    };
+    this.cast = {
+      marcus:  {x:26,  feetY:312, s:2.6,  phase:1.2, pal:this.PAL.marcus,  opts:{mop:true}},
+      chad:    {x:106, feetY:316, s:2.75, phase:3.3, pal:this.PAL.chad,    opts:{crossed:true, slick:true}},
+      jessica: {x:196, feetY:312, s:2.55, phase:5.1, pal:this.PAL.jessica, opts:{longHair:true, skirt:true}}
+    };
+
+    // head-on wide room: vanishing point for floor/ceiling grids
+    this.VP = [135,150];
+    this.CEY = 92;   // ceiling/back-wall join
+    this.FLY = 210;  // back-wall/floor join
+  }
+
+  conv(x,y0,yt){ const t=(y0-yt)/(y0-this.VP[1]); return x + (this.VP[0]-x)*t; }
+
+  componentDidMount(){
+    this.genSky();
+    this.genExterior();
+    this.exteriorT0 = Infinity;
+    this.introT0 = Infinity;
+    this._dialogStarted = false;
+    const loop = ()=>{ this.tickExterior(); this.tickIntro(); this.draw(); this.raf = requestAnimationFrame(loop); };
+    this.raf = requestAnimationFrame(loop);
+  }
+
+  beginGame(){
+    if(this.state.phase!=='start') return;
+    this.expandT0 = performance.now()/1000;
+    this.setState({ phase:'expanding' });
+    let n=0; clearInterval(this._expTimer);
+    this._expTimer=setInterval(()=>{
+      this.forceUpdate();
+      if(++n*0.016 >= this.EXP_DUR){
+        clearInterval(this._expTimer);
+        this.exteriorT0 = performance.now()/1000;
+        this.setState({ phase:'exterior' });
+      }
+    },16);
+  }
+  onStageTap(){
+    if(this.state.phase==='start') this.beginGame();
+    else if(this.state.phase==='dialog') this.advance();
+  }
+  expandP(){
+    if(this.state.phase==='start') return 0;
+    if(this.state.phase==='expanding'){
+      const x=Math.max(0,Math.min(1,(performance.now()/1000-this.expandT0)/this.EXP_DUR));
+      return x<0.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+    }
+    return 1;
+  }
+  expandGeom(){
+    const p=this.expandP(), L=(a,b)=>a+(b-a)*p;
+    const left=L(5,0), top=L(10,0), w=L(90,100), h=L(78,177.778), r=L(4.6,0);
+    const canvasH=(w*16/9).toFixed(2);
+    return {
+      win:'position:absolute;left:'+left.toFixed(2)+'cqw;top:'+top.toFixed(2)+'cqw;width:'+w.toFixed(2)+'cqw;height:'+h.toFixed(2)+'cqw;border-radius:'+r.toFixed(2)+'cqw;overflow:hidden;background:#05060a;cursor:pointer;',
+      canvas:'position:absolute;left:0;bottom:0;width:100%;height:'+canvasH+'cqw;display:block;image-rendering:pixelated;',
+      uiOpacity:Math.max(0,1-p*1.7).toFixed(3),
+      ovOpacity:Math.max(0,1-p*2.4).toFixed(3)
+    };
+  }
+
+  tickExterior(){
+    if(this.state.phase!=='exterior') return;
+    if((performance.now()/1000 - this.exteriorT0) >= this.EXT_TOTAL){
+      this.introT0 = performance.now()/1000;
+      this.setState({ phase:'intro' });
+    }
+  }
+  tickIntro(){
+    if(this.state.phase!=='intro' || this._dialogStarted) return;
+    if((performance.now()/1000 - this.introT0) >= this.INTRO_TOTAL) this.startDialog();
+  }
+
+  genExterior(){
+    let seed=42; const rnd=()=>{ seed=(seed*9301+49297)%233280; return seed/233280; };
+    this.winLit=[];
+    for(let f=0;f<this.FLOORS+1;f++){ const row=[]; for(let c=0;c<this.COLS;c++){ row.push({lit:rnd()<0.5, flick:rnd()<0.09, warm:rnd()<0.7, ph:rnd()*6.28}); } this.winLit.push(row); }
+    this.extBg=[]; let bx=-6;
+    while(bx<276){ const bw=14+Math.floor(rnd()*24); const bh=50+Math.floor(rnd()*140); this.extBg.push({x:bx,w:bw,h:bh,c:['#241f33','#2c2740','#1b1828'][Math.floor(rnd()*3)],ph:rnd()*6.28}); bx+=bw+3+Math.floor(rnd()*8); }
+    this.extStars=[]; for(let i=0;i<46;i++){ this.extStars.push({x:Math.floor(rnd()*270),y:Math.floor(rnd()*220),ph:rnd()*6.28}); }
+    this.extPeds=[];
+    const suits=[
+      {coat:'#2b3550',coatSh:'#222a40',pants:'#262e44',shirt:'#dfe4ec',skin:'#e7b58c',hair:'#2a2018',shoe:'#15151a'},
+      {coat:'#33363d',coatSh:'#26282e',pants:'#2a2c32',shirt:'#cdd4dc',skin:'#caa078',hair:'#1b1712',shoe:'#15151a'},
+      {coat:'#b08a52',coatSh:'#937043',pants:'#3a352c',shirt:'#e6ddca',skin:'#edcaa6',hair:'#4a3826',shoe:'#241d16'},
+      {coat:'#565d68',coatSh:'#454b54',pants:'#3f444c',shirt:'#e2e6ec',skin:'#9c6a45',hair:'#161210',shoe:'#15151a'},
+      {coat:'#20242c',coatSh:'#171a20',pants:'#1c1f25',shirt:'#c8cfd8',skin:'#e6b48f',hair:'#3a2c20',shoe:'#101013'}
+    ];
+    for(let i=0;i<10;i++){ const dir=rnd()<0.5?1:-1; this.extPeds.push({ x:rnd()*270, band:i%2, dir, spd:0.26+rnd()*0.22, p:suits[Math.floor(rnd()*suits.length)], ph:rnd()*6.28, bag:rnd()<0.55 }); }
+  }
+  startDialog(){
+    if(this._dialogStarted) return;
+    this._dialogStarted = true;
+    this.dialogT0 = performance.now()/1000;
+    this.hopT = this.dialogT0;
+    this.setState({ phase:'dialog' });
+    this.startTyping(0);
+    // pump re-renders so the time-based entrance transform animates smoothly
+    let n=0; clearInterval(this._entTimer);
+    this._entTimer=setInterval(()=>{ this.forceUpdate(); if(++n>32) clearInterval(this._entTimer); },16);
+  }
+  skipIntro(){ /* cutscene is unskippable */ }
+
+  entranceTransform(which){
+    if(this.dialogT0==null) return which==='plate' ? 'scale(0)' : 'translateY(110%)';
+    const e=performance.now()/1000 - this.dialogT0;
+    if(which==='plate'){
+      const p=Math.max(0,Math.min(1,(e-0.18)/0.3));
+      const c1=2.2, eased=p<1 ? 1+(c1+1)*Math.pow(p-1,3)+c1*Math.pow(p-1,2) : 1;
+      return 'scale('+eased.toFixed(3)+')';
+    }
+    const p=Math.max(0,Math.min(1,e/0.42));
+    const c1=1.70158, eased=p<1 ? 1+(c1+1)*Math.pow(p-1,3)+c1*Math.pow(p-1,2) : 1;
+    const ty=(1-eased)*110;
+    return 'translateY('+ty.toFixed(1)+'%)';
+  }
+
+  introPos(){
+    const base={chadX:106,jessX:196,walkChad:false,walkJess:false};
+    if(this.state.phase!=='intro') return base;
+    const e=performance.now()/1000 - this.introT0;
+    const A=this.INTRO_A, W=this.INTRO_W;
+    const ez=(p)=>p<0.5?2*p*p:1-Math.pow(-2*p+2,2)/2;
+    const cp=Math.max(0,Math.min(1,(e-A)/W));
+    const jp=Math.max(0,Math.min(1,(e-A-0.5)/W));
+    return {
+      chadX: Math.round(300+(106-300)*ez(cp)),
+      jessX: Math.round(338+(196-338)*ez(jp)),
+      walkChad: cp>0 && cp<1,
+      walkJess: jp>0 && jp<1
+    };
+  }
+  componentWillUnmount(){ cancelAnimationFrame(this.raf); clearInterval(this.typeTimer); clearInterval(this._entTimer); clearInterval(this._expTimer); }
+
+  startTyping(idx){
+    clearInterval(this.typeTimer);
+    const text = this.script[idx].text;
+    const sp = this.props.textSpeed || 26;
+    let i = 0;
+    this.typeTimer = setInterval(()=>{
+      i++; this.setState({ typed:i });
+      if(i >= text.length){ clearInterval(this.typeTimer); this.setState({ typing:false }); }
+    }, sp);
+  }
+
+  advance(){
+    if(this.state.granted || this.state.done) return;
+    const cur = this.script[this.state.lineIndex];
+    if(this.state.typing){ clearInterval(this.typeTimer); this.setState({ typed:cur.text.length, typing:false }); return; }
+    if(this.state.lineIndex < this.script.length-1){
+      const ni = this.state.lineIndex + 1;
+      this.hopT = performance.now()/1000;
+      this.setState({ lineIndex:ni, typed:0, typing:true });
+      this.startTyping(ni);
+    } else { this.setState({ done:true }); }
+  }
+
+  // ---------- geometry helpers ----------
+  qpt(Q,u,v){
+    const tx=Q[0][0]+(Q[1][0]-Q[0][0])*u, ty=Q[0][1]+(Q[1][1]-Q[0][1])*u;
+    const bx=Q[3][0]+(Q[2][0]-Q[3][0])*u, by=Q[3][1]+(Q[2][1]-Q[3][1])*u;
+    return [tx+(bx-tx)*v, ty+(by-ty)*v];
+  }
+  sub(Q,u0,v0,u1,v1){ return [this.qpt(Q,u0,v0),this.qpt(Q,u1,v0),this.qpt(Q,u1,v1),this.qpt(Q,u0,v1)]; }
+  poly(ctx,pts,col){ ctx.fillStyle=col; ctx.beginPath(); ctx.moveTo(pts[0][0],pts[0][1]); for(let i=1;i<pts.length;i++) ctx.lineTo(pts[i][0],pts[i][1]); ctx.closePath(); ctx.fill(); }
+  seg(ctx,a,b,col,w){ ctx.strokeStyle=col; ctx.lineWidth=w||1; ctx.beginPath(); ctx.moveTo(a[0]+.5,a[1]+.5); ctx.lineTo(b[0]+.5,b[1]+.5); ctx.stroke(); }
+
+  // ---------- skyline ----------
+  genSky(){
+    let seed=7; const rnd=()=>{ seed=(seed*9301+49297)%233280; return seed/233280; };
+    this.bld=[]; let bx=-0.02;
+    while(bx<1.04){
+      const bw=0.05+rnd()*0.10;
+      const bh=0.32+rnd()*0.60;
+      const col=['#241f33','#2c2740','#1b1828','#312a47'][Math.floor(rnd()*4)];
+      const wins=[];
+      for(let wy=0.05; wy<bh-0.04; wy+=0.07){
+        for(let wx=0.18; wx<0.82; wx+=0.24){
+          if(rnd()<0.5) wins.push({x:wx,y:wy,flick:rnd()<0.12,ph:rnd()*6.28});
+        }
+      }
+      this.bld.push({x:bx,w:bw,h:bh,col,wins});
+      bx += bw + 0.012 + rnd()*0.035;
+    }
+  }
+  drawSkyline(ctx,x,y,w,h){
+    ctx.save(); ctx.beginPath(); ctx.rect(x,y,w,h); ctx.clip();
+    const g=ctx.createLinearGradient(0,y,0,y+h);
+    g.addColorStop(0,'#37324e'); g.addColorStop(.45,'#6f5158'); g.addColorStop(.74,'#c2895a'); g.addColorStop(1,'#e6b878');
+    ctx.fillStyle=g; ctx.fillRect(x,y,w,h);
+    const sg=ctx.createRadialGradient(x+w*0.52,y+h*0.96,2,x+w*0.52,y+h*0.96,h*0.85);
+    sg.addColorStop(0,'rgba(255,214,148,0.55)'); sg.addColorStop(1,'rgba(255,214,148,0)');
+    ctx.fillStyle=sg; ctx.fillRect(x,y,w,h);
+    const t=performance.now()/1000, baseY=y+h;
+    this.bld.forEach(b=>{
+      const bx=x+b.x*w, bw=Math.max(2,b.w*w), bh=b.h*h;
+      ctx.fillStyle=b.col; ctx.fillRect(Math.round(bx),Math.round(baseY-bh),Math.ceil(bw),Math.ceil(bh));
+      ctx.fillStyle='rgba(225,150,90,0.30)'; ctx.fillRect(Math.round(bx),Math.round(baseY-bh),1,Math.ceil(bh));
+      b.wins.forEach(wn=>{
+        let on=true; if(wn.flick) on=Math.sin(t*3+wn.ph)>-0.2;
+        if(on){ ctx.fillStyle='#ffd587'; ctx.fillRect(Math.round(bx+wn.x*bw),Math.round(baseY-bh+wn.y*bh),1,1); }
+      });
+    });
+    ctx.restore();
+  }
+
+  // ---------- room ----------
+  drawCeiling(ctx){
+    const cy=this.CEY;
+    ctx.fillStyle='#c4bfb6'; ctx.fillRect(0,0,270,cy);
+    // converging grid + depth lines
+    [-10,30,70,110,150,190,230,280].forEach(x=>this.seg(ctx,[x,0],[this.conv(x,0,cy),cy],'#aaa498',1));
+    [Math.round(cy*0.4),Math.round(cy*0.72)].forEach(y=>this.seg(ctx,[0,y],[270,y],'#aaa498',1));
+    // 3 recessed light troughs receding to VP
+    [60,135,210].forEach(cx=>{
+      this.poly(ctx,[[cx-18,0],[cx+18,0],[this.conv(cx+11,0,cy),cy],[this.conv(cx-11,0,cy),cy]],'#948e84');
+      this.poly(ctx,[[cx-13,0],[cx+13,0],[this.conv(cx+8,0,cy),cy],[this.conv(cx-8,0,cy),cy]],'#fff4d6');
+    });
+    // ceiling vent
+    ctx.fillStyle='#a39d92'; ctx.fillRect(96,10,30,12);
+    ctx.fillStyle='#8b857a'; for(let vx=98;vx<124;vx+=3) ctx.fillRect(vx,11,1,10);
+    // sprinkler dots + exit sign
+    ctx.fillStyle='#7a7468'; [40,150,230].forEach(sx=>ctx.fillRect(sx,Math.round(cy*0.55),2,2));
+    ctx.fillStyle='#2c3a2c'; ctx.fillRect(232,cy-12,30,9);
+    ctx.fillStyle='#54d06a'; ctx.fillRect(234,cy-10,26,5);
+    // crown shadow at wall join
+    ctx.fillStyle='#7a7468'; ctx.fillRect(0,cy-1,270,1);
+  }
+
+  drawBackWall(ctx){
+    const wTop=this.CEY, wBot=this.FLY;
+    ctx.fillStyle='#8d8073'; ctx.fillRect(0,wTop,270,wBot-wTop);
+    ctx.fillStyle='#9c8f80'; ctx.fillRect(0,wTop,270,3);
+    ctx.fillStyle='#6f6357'; ctx.fillRect(0,wBot-5,270,5);
+    // subtle wall sheen
+    ctx.fillStyle='rgba(255,245,225,0.04)'; ctx.fillRect(42,wTop+4,164,30);
+
+    // --- left bookshelf ---
+    ctx.fillStyle='#3a2c1e'; ctx.fillRect(2,108,34,42);
+    ctx.fillStyle='#5a4632'; ctx.fillRect(4,110,30,38);
+    ctx.fillStyle='#3a2c1e'; ctx.fillRect(4,126,30,2);
+    const bcol=['#9a3b32','#caa23c','#3f6b8a','#5a7d4a','#7a5a8a','#b5713a'];
+    let bi=0; for(let bx=6;bx<33;bx+=4){ ctx.fillStyle=bcol[bi%6]; ctx.fillRect(bx,113,3,12); bi++; }
+    bi=2; for(let bx=6;bx<33;bx+=4){ ctx.fillStyle=bcol[bi%6]; ctx.fillRect(bx,130,3,15); bi++; }
+    // cabinet under shelf
+    ctx.fillStyle='#6a5238'; ctx.fillRect(2,150,34,55);
+    ctx.fillStyle='#5a4632'; ctx.fillRect(2,150,34,2); ctx.fillRect(18,150,1,55);
+    ctx.fillStyle='#cdbf9f'; ctx.fillRect(14,176,3,4); ctx.fillRect(21,176,3,4);
+    // clock above bookshelf
+    this.drawClock(ctx,19,100);
+
+    // --- windows (wide bank) ---
+    const wx=42,wy=100,ww=164,wh=76;
+    ctx.fillStyle='#2c241d'; ctx.fillRect(wx-3,wy-3,ww+6,wh+6);
+    this.drawSkyline(ctx,wx,wy,ww,wh);
+    ctx.fillStyle='rgba(255,242,214,0.07)'; ctx.fillRect(wx,wy,ww,Math.round(wh*0.42));
+    ctx.fillStyle='#2c241d';
+    for(let k=1;k<4;k++) ctx.fillRect(wx+Math.round(ww*k/4)-1,wy,2,wh);
+    ctx.fillRect(wx,wy+Math.round(wh/2)-1,ww,2);
+    ctx.fillStyle='#6f6357'; ctx.fillRect(wx-5,wy+wh+2,ww+10,4); // sill
+
+    // --- credenza under windows ---
+    const cdx=44,cdy=182,cdw=160,cdh=23;
+    ctx.fillStyle='#6e421f'; ctx.fillRect(cdx,cdy,cdw,cdh);
+    ctx.fillStyle='#7a4a2b'; ctx.fillRect(cdx,cdy,cdw,4);
+    ctx.fillStyle='#5d3819'; for(let dx=cdx+40;dx<cdx+cdw;dx+=40) ctx.fillRect(dx,cdy+4,1,cdh-4);
+    ctx.fillStyle='#cdbf9f'; for(let hx=cdx+16;hx<cdx+cdw;hx+=40) ctx.fillRect(hx,cdy+12,6,2);
+    // objects on credenza (near window)
+    this.drawDeskPlant(ctx,56,182);
+    this.drawBooks(ctx,84,182);
+    this.drawGlobe(ctx,116,182);
+    this.drawPhone(ctx,148,182);
+    this.drawDeskPlant(ctx,192,182);
+    // sticky notes on wall beside window
+    ctx.fillStyle='#e8d36a'; ctx.fillRect(210,150,9,9); ctx.fillStyle='#7fb0d6'; ctx.fillRect(222,154,9,9);
+
+    // --- meeting room door (right) ---
+    ctx.fillStyle='#3a2c1e'; ctx.fillRect(232,94,34,112);
+    ctx.fillStyle='#6a5238'; ctx.fillRect(235,98,28,108);
+    ctx.fillStyle='#5a4632'; ctx.fillRect(235,98,28,2);
+    ctx.fillStyle='#3a4a52'; ctx.fillRect(240,108,18,24);
+    ctx.fillStyle='rgba(180,205,225,0.30)'; ctx.fillRect(240,108,18,11);
+    ctx.fillStyle='#cdbf9f'; ctx.fillRect(238,150,3,6);
+    // sign
+    ctx.fillStyle='#cdbf9f'; ctx.fillRect(236,138,26,8);
+    ctx.fillStyle='#5a4e3c'; ctx.fillRect(238,140,22,1); ctx.fillRect(238,142,22,1); ctx.fillRect(238,144,15,1);
+  }
+
+  drawDeskPlant(ctx,cx,by){
+    ctx.fillStyle='#8a4f2a'; ctx.fillRect(cx-3,by-5,7,5); ctx.fillStyle='#9c5e34'; ctx.fillRect(cx-3,by-5,7,1);
+    ctx.fillStyle='#3f6b3a'; ctx.fillRect(cx-1,by-12,3,7); ctx.fillRect(cx-4,by-9,3,5); ctx.fillRect(cx+2,by-10,3,6);
+    ctx.fillStyle='#558a4a'; ctx.fillRect(cx,by-12,1,4); ctx.fillRect(cx+3,by-10,1,4);
+  }
+  drawBooks(ctx,cx,by){
+    ctx.fillStyle='#9a3b32'; ctx.fillRect(cx-5,by-4,11,4);
+    ctx.fillStyle='#caa23c'; ctx.fillRect(cx-4,by-7,10,3);
+    ctx.fillStyle='#3f6b8a'; ctx.fillRect(cx-3,by-10,8,3);
+  }
+  drawGlobe(ctx,cx,by){
+    ctx.fillStyle='#7a5a3a'; ctx.fillRect(cx-1,by-4,2,4);
+    ctx.fillStyle='#2f6d8a'; ctx.beginPath(); ctx.arc(cx,by-9,5,0,6.2832); ctx.fill();
+    ctx.fillStyle='#3f9a5e'; ctx.fillRect(cx-3,by-11,3,2); ctx.fillRect(cx+1,by-8,2,3); ctx.fillRect(cx-1,by-6,2,1);
+    ctx.fillStyle='#9c7a3a'; ctx.fillRect(cx-6,by-9,1,1); ctx.fillRect(cx+5,by-9,1,1);
+  }
+  drawPhone(ctx,cx,by){
+    ctx.fillStyle='#23201d'; ctx.fillRect(cx-5,by-4,11,4);
+    ctx.fillStyle='#2e2a26'; ctx.fillRect(cx-6,by-7,13,3);
+    ctx.fillStyle='#15120f'; ctx.fillRect(cx-6,by-8,3,1); ctx.fillRect(cx+4,by-8,3,1);
+  }
+
+  drawClock(ctx,cx,cy){
+    ctx.fillStyle='#23201a'; ctx.beginPath(); ctx.arc(cx,cy,6,0,6.2832); ctx.fill();
+    ctx.fillStyle='#efe9da'; ctx.beginPath(); ctx.arc(cx,cy,5,0,6.2832); ctx.fill();
+    ctx.fillStyle='#23201a';
+    for(let k=0;k<12;k++){ const a=k/12*6.2832; ctx.fillRect(Math.round(cx+Math.cos(a)*4.2),Math.round(cy+Math.sin(a)*4.2),1,1); }
+    const t=performance.now()/1000, m=t*0.35;
+    ctx.strokeStyle='#23201a'; ctx.lineWidth=1;
+    ctx.beginPath(); ctx.moveTo(cx,cy); ctx.lineTo(cx+Math.cos(m-1.57)*3.4,cy+Math.sin(m-1.57)*3.4); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(cx,cy); ctx.lineTo(cx+Math.cos(m*8-1.57)*2.4,cy+Math.sin(m*8-1.57)*2.4); ctx.stroke();
+  }
+
+  drawFloor(ctx){
+    const fy=this.FLY;
+    ctx.fillStyle='#7c6b54'; ctx.fillRect(0,fy,270,480-fy);
+    // converging lines to VP
+    [-40,20,80,135,190,250,310].forEach(x=>this.seg(ctx,[x,480],[this.conv(x,480,fy),fy],'#6b5a44',1));
+    // depth lines (closer together toward back)
+    [0.12,0.28,0.48,0.72].forEach(p=>{ const y=Math.round(fy+(480-fy)*p); this.seg(ctx,[0,y],[270,y],'#6b5a44',1); });
+    ctx.fillStyle='#352a1f'; ctx.fillRect(0,fy,270,2); // baseboard
+    // rug under foreground
+    ctx.fillStyle='#5b4634'; ctx.fillRect(20,300,230,150);
+    ctx.fillStyle='#6d5440'; ctx.fillRect(20,300,230,3);
+    ctx.fillStyle='#4a3526'; ctx.fillRect(20,447,230,3);
+    // cable on floor (janitor's gripe)
+    ctx.strokeStyle='#1c1814'; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(118,250); ctx.quadraticCurveTo(150,268,128,290); ctx.stroke();
+  }
+
+  // ---------- furniture ----------
+  drawPlant(ctx,cx,by){
+    ctx.fillStyle='#3a2c20'; ctx.fillRect(cx-6,by-7,12,9); ctx.fillStyle='#4a3828'; ctx.fillRect(cx-6,by-7,12,2);
+    ctx.fillStyle='#3f6b3a'; ctx.fillRect(cx-2,by-24,4,18); ctx.fillRect(cx-6,by-18,3,13); ctx.fillRect(cx+3,by-20,3,15);
+    ctx.fillStyle='#558a4a'; ctx.fillRect(cx-1,by-24,2,9); ctx.fillRect(cx+4,by-20,2,9);
+  }
+  drawCooler(ctx,cx,by){
+    ctx.fillStyle='#cfe2ec'; ctx.fillRect(cx-6,by-22,13,13);
+    ctx.fillStyle='#a9c9dc'; ctx.fillRect(cx-6,by-22,13,2); ctx.fillRect(cx+4,by-22,3,13);
+    ctx.fillStyle='#e4ddd0'; ctx.fillRect(cx-7,by-9,15,18);
+    ctx.fillStyle='#cfc6b6'; ctx.fillRect(cx-7,by-9,15,2);
+    ctx.fillStyle='#3a6e8a'; ctx.fillRect(cx-4,by-1,3,2); ctx.fillStyle='#a83229'; ctx.fillRect(cx+2,by-1,3,2);
+  }
+
+  drawChart(ctx,x,y,w,h,trend){
+    const heights = trend==='up' ? [3,5,4,7,6,9] : [9,7,8,5,6,3];
+    const step=Math.floor(w/6);
+    for(let i=0;i<6;i++){ const cx=x+i*step, bh=heights[i], top=y+h-bh;
+      ctx.fillStyle='#243a2e'; ctx.fillRect(cx+1,y,1,h);
+      const up = i===0 ? trend==='up' : heights[i]>=heights[i-1];
+      ctx.fillStyle = up ? '#5fd07a' : '#e0584f'; ctx.fillRect(cx,top,3,bh);
+    }
+  }
+  drawMonitorAt(ctx,cx,by,trend){
+    ctx.fillStyle='#b3a78f'; ctx.fillRect(cx-2,by-3,4,3); ctx.fillRect(cx-6,by-1,12,2);
+    ctx.fillStyle='#c9bfa8'; ctx.fillRect(cx-13,by-21,26,18);
+    ctx.fillStyle='#ddd4bf'; ctx.fillRect(cx-13,by-21,26,2);
+    ctx.fillStyle='#0a1014'; ctx.fillRect(cx-10,by-18,20,12);
+    this.drawChart(ctx,cx-9,by-17,18,10,trend);
+    if(this.props.crtGlow!==false){ ctx.fillStyle = trend==='up'?'rgba(80,200,120,0.10)':'rgba(220,80,80,0.10)'; ctx.fillRect(cx-10,by-18,20,12); }
+  }
+  drawDesk(ctx){
+    // long head-on desk in mid-ground
+    ctx.fillStyle='#5d3819'; ctx.fillRect(48,238,174,28);
+    ctx.fillStyle='#7a4a2b'; ctx.fillRect(46,232,178,7);
+    ctx.fillStyle='#8a5a36'; ctx.fillRect(46,232,178,2);
+    ctx.fillStyle='#4a2c13'; ctx.fillRect(48,262,174,4);
+    ctx.fillStyle='#4a2c13'; [104,158].forEach(x=>ctx.fillRect(x,239,2,27));
+    // monitors on the desk
+    [[78,'down'],[135,'up'],[192,'up']].forEach(([x,tr])=>this.drawMonitorAt(ctx,x,232,tr));
+  }
+
+  // ---------- characters ----------
+  drawChar(ctx,key,ov){
+    ov=ov||{};
+    const c=this.cast[key], t=performance.now()/1000;
+    const dialog=this.state.phase==='dialog' && !this.state.granted;
+    const active = dialog && this.script[this.state.lineIndex].who===key;
+    const walk=!!ov.walk, mopping=!!ov.mopping;
+    const s=c.s, ox=(ov.x!=null?ov.x:c.x), baseTop=c.feetY-28*s;
+    let yo;
+    if(walk){ yo=-Math.abs(Math.sin(t*9+c.phase))*2; }
+    else if(mopping){ yo=Math.sin(t*3.2)*1; }
+    else if(active){ yo=Math.sin(t*5.5+c.phase)*1.3; const hp=t-this.hopT; if(hp>=0&&hp<0.42) yo-=Math.sin((hp/0.42)*Math.PI)*5; }
+    else { yo=Math.sin(t*2.0+c.phase)*0.6; }
+    yo=Math.round(yo);
+    ctx.fillStyle='rgba(18,11,6,0.32)'; ctx.beginPath(); ctx.ellipse(ox+8*s,c.feetY+1,7.5*s,2.4*s,0,0,6.2832); ctx.fill();
+    const top=baseTop+yo, o=c.opts, pal=c.pal;
+    const P=(lx,ly,lw,lh,col)=>{ const x0=Math.round(ox+lx*s),y0=Math.round(top+ly*s),x1=Math.round(ox+(lx+lw)*s),y1=Math.round(top+(ly+lh)*s); ctx.fillStyle=col; ctx.fillRect(x0,y0,x1-x0,y1-y0); };
+    const sx=(lx)=>Math.round(ox+lx*s), sy=(ly)=>Math.round(top+ly*s);
+    P(3,1,10,5,pal.hair);
+    if(o.longHair){ P(2,5,2,10,pal.hair); P(12,5,2,10,pal.hair); }
+    P(4,5,8,6,pal.skin); P(4,5,8,1,pal.hair);
+    if(o.slick){ P(4,5,4,1,pal.skin); P(4,6,1,1,pal.hair); }
+    P(3,7,1,2,pal.skin); P(12,7,1,2,pal.skin);
+    P(5,8,1,1,'#20180f'); P(10,8,1,1,'#20180f');
+    if(o.glasses){ P(4,8,3,1,'#15151b'); P(9,8,3,1,'#15151b'); P(7,8,2,1,'#15151b'); }
+    P(6,10,4,1,pal.skinSh);
+    P(6,11,4,1,pal.skin);
+    P(2,12,12,8,pal.suit); P(2,12,2,8,pal.suitSh); P(12,12,2,8,pal.suitSh);
+    P(6,12,4,2,pal.shirt); P(7,12,2,5,pal.tie||pal.shirt);
+    P(5,13,1,4,pal.suitSh); P(10,13,1,4,pal.suitSh);
+    if(mopping){ P(2,18,2,2,pal.skin); P(11,14,2,2,pal.skin); }
+    else { P(2,18,2,2,pal.skin); P(12,18,2,2,pal.skin); }
+    if(o.crossed && !walk){ P(3,15,10,2,pal.suitSh); P(3,15,10,1,pal.suit); P(3,16,2,2,pal.skin); P(11,16,2,2,pal.skin); }
+    const stride = walk ? Math.round(Math.sin(t*9+c.phase)*2) : 0;
+    if(o.skirt){
+      P(4,20,8,5,pal.suit); P(4,20,8,1,pal.suitSh);
+      P(5-stride,25,2,3,pal.skin); P(9+stride,25,2,3,pal.skin);
+      P(5-stride,27,3,1,pal.shoe); P(9+stride,27,3,1,pal.shoe);
+    } else {
+      P(3-stride,20,5,6,pal.pants); P(8+stride,20,5,6,pal.pants);
+      P(3-stride,26,4,2,pal.shoe); P(8+stride,26,4,2,pal.shoe);
+    }
+    if(mopping){
+      const sweep=Math.round(Math.sin(t*3.2)*7);
+      const hx=sx(12), hy=sy(14);
+      const mx=sx(16)+sweep, my=c.feetY+2;
+      ctx.strokeStyle='#6f4f2c'; ctx.lineWidth=Math.max(2,Math.round(s*0.7));
+      ctx.beginPath(); ctx.moveTo(hx,hy); ctx.lineTo(mx,my-3); ctx.stroke();
+      ctx.fillStyle='#d9d2bd'; ctx.fillRect(mx-Math.round(s*2.2),my-3,Math.round(s*4.4),Math.round(s*1.6));
+      ctx.fillStyle='#c2b9a2'; ctx.fillRect(mx-Math.round(s*2.2),my-1,Math.round(s*4.4),Math.round(s*1));
+      ctx.fillStyle='rgba(150,180,200,0.16)'; ctx.beginPath(); ctx.ellipse(mx,my+2,s*3.6,s*1.2,0,0,6.2832); ctx.fill();
+    } else if(o.mop){ P(13,3,1,20,'#6f4f2c'); P(11,1,5,3,'#d9d2bd'); P(11,3,5,2,'#c2b9a2'); }
+  }
+
+  drawSpot(ctx,key){
+    const c=this.cast[key], cx=c.x+8*c.s, cy=c.feetY-13*c.s;
+    ctx.save(); ctx.globalCompositeOperation='lighter';
+    const g=ctx.createRadialGradient(cx,cy,2,cx,cy,17*c.s);
+    g.addColorStop(0,'rgba(255,208,135,0.16)'); g.addColorStop(1,'rgba(255,208,135,0)');
+    ctx.fillStyle=g; ctx.fillRect(cx-18*c.s,cy-18*c.s,36*c.s,36*c.s); ctx.restore();
+  }
+  drawIndicator(ctx,key){
+    const c=this.cast[key], t=performance.now()/1000;
+    const cx=Math.round(c.x+8*c.s), by=Math.round(c.feetY-28*c.s-7-Math.abs(Math.sin(t*4))*3);
+    ctx.fillStyle=c.pal.accent;
+    ctx.fillRect(cx-3,by,7,1); ctx.fillRect(cx-2,by+1,5,1); ctx.fillRect(cx-1,by+2,3,1); ctx.fillRect(cx,by+3,1,1);
+  }
+
+  // ---------- exterior establishing shot ----------
+  drawPed(ctx,x,footY,s,p,dir,t,ph,bag){
+    const sw=Math.sin(t*7+ph), st=Math.round(sw*2*s);
+    const top=Math.round(footY-20*s), X=Math.round(x);
+    const R=(lx,ly,lw,lh,col)=>{ ctx.fillStyle=col; ctx.fillRect(X+Math.round(lx*s),top+Math.round(ly*s),Math.max(1,Math.round(lw*s)),Math.max(1,Math.round(lh*s))); };
+    // shadow
+    ctx.fillStyle='rgba(16,12,9,0.30)'; ctx.beginPath(); ctx.ellipse(X+Math.round(3*s),footY,Math.round(4.4*s),Math.round(1.4*s),0,0,6.283); ctx.fill();
+    // legs — thighs fixed, feet swing
+    R(1.5,13,1.7,6,p.pants); R(3.4,13,1.7,6,p.pants);
+    R(1.4-(st<0?-st:0),19,2.3,1.5,p.shoe);
+    R(3.4+(st>0?st:0),19,2.3,1.5,p.shoe);
+    // coat / torso
+    R(0.8,5.5,5.1,8.2,p.coat);
+    R(0.8,5.5,1.5,8.2,p.coatSh);
+    R(2.5,5.5,1.7,2.2,p.shirt);
+    // arms
+    R(0.1,6.2,1.3,6.4,p.coatSh);
+    R(5.4,6.2,1.3,6.4,p.coat);
+    // neck + head
+    R(2.6,4.2,1.5,1.6,p.skin);
+    R(1.8,1.7,3,2.9,p.skin);
+    R(1.6,0.4,3.4,1.7,p.hair);
+    R(1.6,1.5,3.4,0.7,p.hair);
+    // briefcase
+    if(bag){ const bx=dir>0?5.3:-1.5; R(bx,11,2.1,2.7,'#1b1610'); R(bx,11,2.1,0.6,'#2c2519'); }
+  }
+
+  drawPlanter(ctx,x,y){
+    ctx.fillStyle='#2e2a24'; ctx.fillRect(x,y,13,10);
+    ctx.fillStyle='#3a352d'; ctx.fillRect(x,y,13,2);
+    ctx.fillStyle='#1f1c17'; ctx.fillRect(x,y+9,13,1);
+    ctx.fillStyle='#3f6b3a'; ctx.fillRect(x+1,y-6,5,7); ctx.fillRect(x+5,y-8,5,9); ctx.fillRect(x+9,y-5,3,6);
+    ctx.fillStyle='#4f8048'; ctx.fillRect(x+3,y-8,3,5); ctx.fillRect(x+8,y-5,2,4);
+  }
+
+  drawExterior(ctx){
+    const t=performance.now()/1000, e=(this.state.phase==='exterior')?(t-this.exteriorT0):-1;
+    let prog;
+    if(e<this.EXT_HOLD0) prog=0;
+    else if(e<this.EXT_HOLD0+this.EXT_CLIMB){ const p=(e-this.EXT_HOLD0)/this.EXT_CLIMB; prog=p<0.5?2*p*p:1-Math.pow(-2*p+2,2)/2; }
+    else prog=1;
+    const scroll=this.SCROLL0+(this.SCROLL1-this.SCROLL0)*prog;
+    const sy=(y)=>Math.round(y-scroll);
+    const x0=this.FACX0,x1=this.FACX1,w=x1-x0,colW=w/this.COLS;
+
+    // sky
+    const g=ctx.createLinearGradient(0,0,0,480);
+    g.addColorStop(0,'#272340'); g.addColorStop(.46,'#574258'); g.addColorStop(.74,'#aa6c4d'); g.addColorStop(1,'#e2a566');
+    ctx.fillStyle=g; ctx.fillRect(0,0,270,480);
+    // stars (only meaningful high up)
+    this.extStars.forEach(s=>{ const yy=Math.round(s.y - scroll*0.18); if(yy>=0&&yy<210){ ctx.fillStyle='rgba(255,250,235,'+(0.4+0.4*Math.sin(t*2+s.ph)).toFixed(2)+')'; ctx.fillRect(s.x,yy,1,1); } });
+    // distant skyline behind tower, anchored high in the strip
+    const hb=Math.round(300-scroll*0.92);
+    this.extBg.forEach(b=>{ ctx.fillStyle=b.c; ctx.fillRect(b.x,hb-b.h,b.w,b.h+700);
+      ctx.fillStyle='rgba(232,194,103,0.5)';
+      for(let wy=hb-b.h+4; wy<hb-2; wy+=7){ for(let wx=b.x+2; wx<b.x+b.w-1; wx+=5){ if(((wx*7+wy*3)%11)<5 && wy>=0&&wy<260) ctx.fillRect(wx,wy,1,1); } }
+    });
+
+    // ---- main tower ----
+    const topY=sy(0), botY=sy(this.STREET);
+    ctx.fillStyle='#3b4858'; ctx.fillRect(x0, Math.max(topY,-2), w, Math.min(botY,482)-Math.max(topY,-2));
+    ctx.fillStyle='rgba(255,255,255,0.06)'; ctx.fillRect(x0,Math.max(topY,-2),4,Math.min(botY,482)-Math.max(topY,-2));
+    ctx.fillStyle='rgba(0,0,0,0.20)'; ctx.fillRect(x1-7,Math.max(topY,-2),7,Math.min(botY,482)-Math.max(topY,-2));
+    ctx.fillStyle='#33414f'; for(let c=1;c<this.COLS;c++){ ctx.fillRect(Math.round(x0+c*colW)-1,Math.max(topY,-2),1,Math.min(botY,482)-Math.max(topY,-2)); }
+
+    // roof
+    if(sy(0)<482){
+      ctx.fillStyle='#222b35'; ctx.fillRect(x0,sy(0),w,this.ROOFH);
+      ctx.fillStyle='#2c3744'; ctx.fillRect(x0-5,sy(0)-9,w+10,9);
+      ctx.fillStyle='#1b222b'; ctx.fillRect(Math.round(x0+w/2-12),sy(0)-21,24,12);
+      ctx.fillStyle='#0e1318'; ctx.fillRect(Math.round(x0+w/2-1),sy(0)-40,2,19);
+      ctx.fillStyle=(Math.sin(t*4)>0?'#ff5a4a':'#5a1d18'); ctx.fillRect(Math.round(x0+w/2-1),sy(0)-43,2,3);
+    }
+
+    // windows
+    for(let f=1;f<=this.FLOORS;f++){
+      const fy=this.ROOFH+(this.FLOORS-f)*this.FH, Y=sy(fy);
+      if(Y<-this.FH||Y>482) continue;
+      ctx.fillStyle='#2a3744'; ctx.fillRect(x0,Y,w,2);
+      const hl=(f===41);
+      for(let c=0;c<this.COLS;c++){
+        const wx=Math.round(x0+c*colW+3), ww=Math.round(colW-6), wy=Y+5, wh=this.FH-9;
+        const cell=this.winLit[f-1][c];
+        let lit=cell.lit; if(cell.flick) lit=Math.sin(t*3+cell.ph)>-0.3;
+        if(hl){ ctx.fillStyle=(Math.sin(t*6+c)>-0.5)?'#ffd673':'#caa23c'; }
+        else ctx.fillStyle = lit ? (cell.warm?'#e8c267':'#bcd2e6') : '#1b2530';
+        ctx.fillRect(wx,wy,ww,wh);
+        if(lit&&!hl){ ctx.fillStyle='rgba(255,255,255,0.10)'; ctx.fillRect(wx,wy,ww,1); }
+      }
+      if(hl){ ctx.fillStyle='#e0a23b'; ctx.fillRect(x0-3,Y-4,w+6,3); ctx.fillStyle='#7e5614'; ctx.fillRect(x0-3,Y-1,w+6,1); }
+    }
+
+    // ---- plaza + entrance ----
+    const stY=sy(this.STREET);
+    if(stY<500){
+      // stone plaza (no road)
+      ctx.fillStyle='#8e887b'; ctx.fillRect(0,stY,270,480-stY);
+      ctx.fillStyle='#9d978a'; ctx.fillRect(0,stY,270,2);
+      ctx.fillStyle='#7d776a'; ctx.fillRect(0,stY+2,270,1);
+      ctx.fillStyle='rgba(78,72,62,0.45)';
+      for(let gx=4;gx<270;gx+=26) ctx.fillRect(gx,stY+3,1,480-stY);
+      for(let gy=stY+16; gy<480; gy+=20) ctx.fillRect(0,gy,270,1);
+      // warm light pooling out of the lobby
+      const glow=ctx.createRadialGradient(135,stY+2,4,135,stY+2,72);
+      glow.addColorStop(0,'rgba(255,221,150,0.20)'); glow.addColorStop(1,'rgba(255,221,150,0)');
+      ctx.fillStyle=glow; ctx.fillRect(36,stY-12,198,84);
+      // low entrance steps under the doors
+      for(let s2=0;s2<3;s2++){ ctx.fillStyle=(s2%2?'#857f72':'#928c7f'); ctx.fillRect(x0+8+s2*3, stY+1+s2*3, w-16-s2*6, 3); }
+      // canopy + doors
+      ctx.fillStyle='#161d25'; ctx.fillRect(x0-7,stY-13,w+14,9);
+      ctx.fillStyle='#0d1218'; ctx.fillRect(Math.round(x0+w/2-20),stY-13,40,13);
+      ctx.fillStyle='rgba(190,215,235,0.45)'; ctx.fillRect(Math.round(x0+w/2-18),stY-12,17,11); ctx.fillRect(Math.round(x0+w/2+2),stY-12,17,11);
+      ctx.fillStyle='#15151a'; ctx.fillRect(Math.round(x0+w/2-1),stY-12,2,11);
+      // marquee sign
+      ctx.fillStyle='#e0a23b'; ctx.fillRect(Math.round(x0+w/2-34),stY-27,68,9);
+      ctx.fillStyle='#3a2208'; ctx.fillRect(Math.round(x0+w/2-30),stY-24,60,3);
+      // planters flanking the entrance
+      this.drawPlanter(ctx, x0-2, stY+7); this.drawPlanter(ctx, x1-11, stY+7);
+      // street lamps on the plaza
+      [18,250].forEach(lx=>{ ctx.fillStyle='#14141a'; ctx.fillRect(lx,stY-30,2,32); ctx.fillStyle='#ffdd88'; ctx.fillRect(lx-3,stY-33,8,4); ctx.fillStyle='rgba(255,221,136,0.16)'; ctx.fillRect(lx-7,stY-33,16,20); });
+      // businesspeople walking the sidewalk (far band behind near band)
+      [...this.extPeds].sort((a,b)=>a.band-b.band).forEach(pd=>{
+        const footY=stY+(pd.band?60:34), sc=pd.band?1.75:1.15;
+        this.drawPed(ctx,pd.x,footY,sc,pd.p,pd.dir,t,pd.ph,pd.bag);
+        pd.x+=pd.spd*pd.dir; if(pd.x>284)pd.x=-16; if(pd.x<-16)pd.x=284;
+      });
+    }
+
+    // floor readout (DOM HUD) — update only on integer change
+    let fc=Math.round(this.FLOORS-(scroll+240-this.ROOFH)/this.FH);
+    fc=Math.max(1,Math.min(41,fc)); if(prog>=1) fc=41;
+    if(this.state.phase==='exterior' && fc!==this._extFloor){ this._extFloor=fc; this.forceUpdate(); }
+
+    // vignette
+    const vg=ctx.createRadialGradient(135,240,70,135,240,300);
+    vg.addColorStop(0,'rgba(0,0,0,0)'); vg.addColorStop(1,'rgba(6,4,10,0.55)');
+    ctx.fillStyle=vg; ctx.fillRect(0,0,270,480);
+  }
+
+  draw(){
+    const cv=this._cv; if(!cv) return;
+    const ctx=cv.getContext('2d'); ctx.imageSmoothingEnabled=false;
+    ctx.clearRect(0,0,270,480);
+    if(['start','expanding','exterior'].includes(this.state.phase)){ this.drawExterior(ctx); return; }
+    this.drawCeiling(ctx);
+    this.drawBackWall(ctx);
+    this.drawFloor(ctx);
+    this.drawDesk(ctx);
+    this.drawPlant(ctx,18,300);
+    this.drawCooler(ctx,250,302);
+    const dialog=this.state.phase==='dialog' && !this.state.granted;
+    const ip=this.introPos();
+    const active=dialog ? this.script[this.state.lineIndex].who : null;
+    if(dialog && this.props.focusSpot!==false && this.cast[active]) this.drawSpot(ctx,active);
+    this.drawChar(ctx,'marcus',{mopping:this.state.phase==='intro'});
+    this.drawChar(ctx,'chad',{x:ip.chadX, walk:ip.walkChad});
+    this.drawChar(ctx,'jessica',{x:ip.jessX, walk:ip.walkJess});
+    if(dialog) this.drawIndicator(ctx,active);
+    const vg=ctx.createRadialGradient(135,250,60,135,270,280);
+    vg.addColorStop(0,'rgba(0,0,0,0)'); vg.addColorStop(1,'rgba(8,5,2,0.5)');
+    ctx.fillStyle=vg; ctx.fillRect(0,0,270,480);
+  }
+
+  renderVals(){
+    const cur=this.script[this.state.lineIndex];
+    const plate = cur.who==='marcus'
+      ? {bg:'#5fd07a',fg:'#0c2414',mid:'#3fae5c',dark:'#2c7a40'}
+      : {bg:'#e0a23b',fg:'#3a2208',mid:'#b67f22',dark:'#7e5614'};
+    const geom=this.expandGeom();
+    const startMode=this.state.phase==='start'||this.state.phase==='expanding';
+    return {
+      canvasRef:this.setCanvas,
+      winStyle:geom.win,
+      canvasStyle:geom.canvas,
+      uiOpacity:geom.uiOpacity,
+      ovOpacity:geom.ovOpacity,
+      startMode:startMode,
+      frameBg:startMode?'#ffffff':'#05060a',
+      onStart:(ev)=>{ if(ev&&ev.stopPropagation) ev.stopPropagation(); this.beginGame(); },
+      onStageTap:()=>this.onStageTap(),
+      speaker:cur.name,
+      plateBg:plate.bg, plateFg:plate.fg, plateMid:plate.mid, plateDark:plate.dark,
+      boxTransform:this.entranceTransform('box'),
+      plateTransform:this.entranceTransform('plate'),
+      body:cur.text.slice(0,this.state.typed),
+      showDialog:this.state.phase==='dialog' && !this.state.granted,
+      introMode:this.state.phase==='intro' && !this.state.granted,
+      extMode:this.state.phase==='exterior',
+      showOffice:this.state.phase==='intro'||this.state.phase==='dialog',
+      extFloor:('0'+this._extFloor).slice(-2),
+      extArrived:this._extFloor>=41,
+      showArrow:!this.state.typing && !this.state.done,
+      showCTA:this.state.done && !this.state.granted,
+      granted:this.state.granted,
+      onTap:()=>{ if(this.state.phase==='dialog') this.advance(); },
+      onAccept:(e)=>{ if(e&&e.stopPropagation) e.stopPropagation(); this.setState({granted:true}); }
+    };
+  }
+}
+</script>
+</body>
+</html>
