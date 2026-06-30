@@ -11,7 +11,11 @@ conventional Vite + React + TypeScript app.
 
 ## Run
 
+All commands below run from this `frontend/` directory (the repo root has no
+`package.json`):
+
 ```bash
+cd frontend          # from the repo root
 npm install
 npm run dev          # http://localhost:5173
 npm run dev:tunnel   # dev server + public Cloudflare tunnel (URL printed in logs)

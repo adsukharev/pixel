@@ -517,22 +517,104 @@ export function drawAnalystFloor(ctx: Ctx): void {
   ctx.fillRect(0, fy, 270, 2); // baseboard
 }
 
-/** Foreground for the junior-analyst scene: your new desk beside Jessica's. */
-export function drawAnalystDesk(ctx: Ctx, crtGlow: boolean, t: number): void {
-  // desk (mirrors the office desk styling, pushed a touch lower/wider)
+/** Screen-y of the foreground (player) workstation row, where the perspective scale is 1.0. */
+const PLAYER_ROW_Y = 256;
+/** Perspective scale for a row at screen-y `by` — 1.0 at the player row, shrinking toward the VP. */
+const rowScale = (by: number): number => (by - ROOM.VP[1]) / (PLAYER_ROW_Y - ROOM.VP[1]);
+/** Converging lane: a foreground-space lateral offset `u` from centre maps to screen-x at row scale `s`. */
+const laneX = (u: number, s: number): number => ROOM.VP[0] + u * s;
+
+/**
+ * The shared desk body — modesty panel, legs, desktop lip, and chair — drawn at depth
+ * scale `sc` with half-width `hw`. Every workstation (including the player's) is built on
+ * this, so they all read as the same piece of furniture, only smaller as they recede.
+ * `by` is the top of the modesty panel; the desktop surface sits at `by - lip`.
+ */
+function drawDeskBody(ctx: Ctx, cx: number, by: number, hw: number, sc: number): void {
+  const lip = Math.max(2, Math.round(6 * sc));
+  const ext = Math.max(1, Math.round(2 * sc));
+  const bodyH = Math.max(7, Math.round(28 * sc));
+  const botH = Math.max(1, Math.round(4 * sc));
+  // modesty panel (front face) + legs
   ctx.fillStyle = "#5d3819";
-  ctx.fillRect(38, 250, 196, 30);
+  ctx.fillRect(cx - hw, by, hw * 2, bodyH);
+  ctx.fillStyle = "#4a2c13";
+  const legInset = Math.round(hw * 0.55);
+  const legW = Math.max(1, Math.round(2 * sc));
+  [cx - legInset, cx + legInset].forEach((lx) => ctx.fillRect(Math.round(lx), by + 1, legW, bodyH - 1));
+  ctx.fillRect(cx - hw, by + bodyH, hw * 2, botH); // bottom edge
+  // desktop lip + highlight (overhangs the panel)
   ctx.fillStyle = "#7a4a2b";
-  ctx.fillRect(36, 244, 200, 7);
+  ctx.fillRect(cx - hw - ext, by - lip, hw * 2 + ext * 2, lip + 1);
   ctx.fillStyle = "#8a5a36";
-  ctx.fillRect(36, 244, 200, 2);
-  ctx.fillStyle = "#4a2c13";
-  ctx.fillRect(38, 276, 196, 4);
-  ctx.fillStyle = "#4a2c13";
-  [96, 176].forEach((x) => ctx.fillRect(x, 251, 2, 27));
-  drawMonitorAt(ctx, 40, 244, "up", crtGlow); // Jessica's station, beside yours
-  drawTerminal(ctx, 112, 244, t); // your terminal — logged in this time
-  drawWelcomeBox(ctx, 196, 244);
+  ctx.fillRect(cx - hw - ext, by - lip, hw * 2 + ext * 2, Math.max(1, Math.round(2 * sc)));
+  // chair back, in front of the panel
+  const chHalf = Math.round((16 * sc) / 2);
+  ctx.fillStyle = "#2b313c";
+  ctx.fillRect(cx - chHalf, by + Math.round(9 * sc), chHalf * 2, Math.max(4, Math.round(15 * sc)));
+  ctx.fillStyle = "#3a4250";
+  ctx.fillRect(cx - chHalf, by + Math.round(9 * sc), chHalf * 2, Math.max(1, Math.round(3 * sc)));
+}
+
+/** A monitor standing on a desktop surface at screen-y `sy`, scaled by `sc`. */
+function drawDeskMonitor(ctx: Ctx, cx: number, sy: number, sc: number, trend: "up" | "down", glow: boolean): void {
+  const mhalf = Math.max(2, Math.round((22 * sc) / 2));
+  const mh = Math.max(5, Math.round(14 * sc));
+  const standH = Math.max(1, Math.round(3 * sc));
+  const top = sy - standH - mh;
+  ctx.fillStyle = "#23201d";
+  ctx.fillRect(cx - Math.max(1, Math.round(sc)), sy - standH, Math.max(2, Math.round(2 * sc)), standH + 1);
+  ctx.fillStyle = "#15191f";
+  ctx.fillRect(cx - mhalf - 1, top - 1, mhalf * 2 + 2, mh + 2);
+  ctx.fillStyle = "#070b11";
+  ctx.fillRect(cx - mhalf, top, mhalf * 2, mh);
+  // sloped trend line — green up, red down
+  ctx.strokeStyle = trend === "up" ? "#5fd07a" : "#e0584f";
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.moveTo(cx - mhalf + 1, trend === "up" ? top + mh - 2 : top + 2);
+  ctx.lineTo(cx + mhalf - 1, trend === "up" ? top + 2 : top + mh - 2);
+  ctx.stroke();
+  if (glow) {
+    ctx.fillStyle = trend === "up" ? "rgba(80,200,120,0.10)" : "rgba(220,80,80,0.10)";
+    ctx.fillRect(cx - mhalf, top, mhalf * 2, mh);
+  }
+}
+
+/** A standard workstation — the same desk as the player's, just with a single monitor. */
+function drawWorkstation(ctx: Ctx, cx: number, by: number, sc: number, trend: "up" | "down", glow: boolean): void {
+  const hw = Math.max(7, Math.round((50 * sc) / 2));
+  const lip = Math.max(2, Math.round(6 * sc));
+  drawDeskBody(ctx, cx, by, hw, sc);
+  drawDeskMonitor(ctx, cx, by - lip, sc, trend, glow);
+}
+
+/** The three columns shared by every row (left / centre / right), converging toward the VP. */
+const POD_LANES = [-110, 0, 110];
+
+/**
+ * The two back rows of a 3×3 floor grid (the front row is the foreground bank). Each row
+ * uses the same three columns, which converge toward the VP as they recede; every desk is
+ * the same world size, so only its depth scale changes.
+ */
+export function drawTradingPods(ctx: Ctx, glow: boolean): void {
+  [218, 236].forEach((by) => {
+    const s = rowScale(by);
+    POD_LANES.forEach((u, i) => drawWorkstation(ctx, Math.round(laneX(u, s)), by, s, i % 2 ? "up" : "down", glow));
+  });
+}
+
+/** Foreground for the junior-analyst scene: a bank of desks — the centre one is yours. */
+export function drawAnalystDesk(ctx: Ctx, crtGlow: boolean, t: number): void {
+  const py = PLAYER_ROW_Y;
+  // flanking workstations on the outer ±110 lane (continues the rows behind)
+  drawWorkstation(ctx, Math.round(laneX(-110, 1)), py, 1, "down", crtGlow);
+  drawWorkstation(ctx, Math.round(laneX(110, 1)), py, 1, "up", crtGlow);
+
+  // --- your workstation (centre): the same desk, double-wide, with your kit on it ---
+  drawDeskBody(ctx, 135, py, 43, 1);
+  drawTerminal(ctx, 118, py - 6, t); // your terminal — logged in this time
+  drawWelcomeBox(ctx, 158, py - 6); // the welcome box marks your spot
 }
 
 export function drawDesk(ctx: Ctx, crtGlow: boolean): void {

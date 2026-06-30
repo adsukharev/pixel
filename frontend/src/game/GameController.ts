@@ -16,6 +16,7 @@ import {
   drawDesk,
   drawFloor,
   drawPlant,
+  drawTradingPods,
 } from "./render/room";
 import { createScene, type Scene } from "./render/scene";
 
@@ -321,6 +322,7 @@ export class GameController {
     drawAnalystCeiling(ctx);
     drawAnalystWall(ctx, t);
     drawAnalystFloor(ctx);
+    drawTradingPods(ctx, this.props.crtGlow); // rows of desks receding into the floor
     drawAnalystDesk(ctx, this.props.crtGlow, t);
 
     // Jessica walks you in on the left; Chad heckles from across the floor (right).
