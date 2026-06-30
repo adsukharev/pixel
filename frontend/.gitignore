@@ -7,3 +7,4 @@ dist-ssr
 # Editor
 .vscode/*
 !.vscode/extensions.json
+/design references/

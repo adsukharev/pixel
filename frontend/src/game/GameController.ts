@@ -198,6 +198,65 @@ export class GameController {
     else this.startAnalyst();
   }
 
+  /** Major scenes, in narrative order, for arrow-key navigation. */
+  private static readonly SCENES = ["start", "exterior", "intro", "dialog", "epilogue", "analyst"] as const;
+
+  /** Map the current phase back to an index into {@link GameController.SCENES}. */
+  private currentSceneIndex(): number {
+    const { phase, epilogue } = this.state;
+    if (phase === "exterior") return 1;
+    if (phase === "intro") return 2;
+    if (phase === "dialog") return epilogue != null ? 4 : 3;
+    if (phase === "walkout" || phase === "analyst") return 5;
+    return 0; // start / expanding
+  }
+
+  /** Reset all timing anchors so a jumped-to scene starts cleanly. */
+  private resetTiming(): void {
+    this.expandT0 = Infinity;
+    this.exteriorT0 = Infinity;
+    this.introT0 = Infinity;
+    this.walkoutT0 = Infinity;
+    this.hopT = -1;
+    this.dialogStarted = false;
+  }
+
+  /** Step to the previous/next scene (arrow-key navigation). */
+  gotoScene(delta: number): void {
+    const max = GameController.SCENES.length - 1;
+    const next = Math.max(0, Math.min(max, this.currentSceneIndex() + delta));
+    if (this.typeTimer) clearInterval(this.typeTimer);
+    this.resetTiming();
+    switch (GameController.SCENES[next]) {
+      case "start":
+        this.setState({ ...INITIAL_STATE });
+        break;
+      case "exterior":
+        this.exteriorT0 = now();
+        this.setState({ ...INITIAL_STATE, phase: "exterior" });
+        break;
+      case "intro":
+        this.introT0 = now();
+        this.setState({ ...INITIAL_STATE, phase: "intro" });
+        break;
+      case "dialog":
+        this.dialogStarted = true;
+        this.dialogT0 = now();
+        this.hopT = this.dialogT0;
+        this.setState({ ...INITIAL_STATE, phase: "dialog" });
+        this.startTyping(0);
+        break;
+      case "epilogue":
+        this.dialogStarted = true;
+        this.startEpilogue(3);
+        break;
+      case "analyst":
+        this.dialogStarted = true;
+        this.startAnalyst();
+        break;
+    }
+  }
+
   // ---------------------------------------------------------------- phase machine
   private tick(): void {
     const t = now();

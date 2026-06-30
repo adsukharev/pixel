@@ -44,21 +44,26 @@ function PhoneFrame() {
 export default function App() {
   const controller = useMemo(() => new GameController(), []);
 
-  // dev hotkeys: jump straight into later scenes for quick iteration.
-  //   A → junior-analyst room · 1–4 → epilogue for that portfolio pick
+  // Scene navigation: ←/→ step through the major scenes.
+  // dev hotkeys: A → junior-analyst room · 1–4 → epilogue for that portfolio pick
   //   also ?scene=analyst or ?scene=epilogue&choice=3 in the URL
   useEffect(() => {
-    if (!import.meta.env.DEV) return;
-    const params = new URLSearchParams(window.location.search);
-    const scene = params.get("scene");
-    if (scene === "analyst") controller.devJump("analyst");
-    else if (scene === "epilogue") controller.devJump("epilogue", Number(params.get("choice")) || 3);
+    if (import.meta.env.DEV) {
+      const params = new URLSearchParams(window.location.search);
+      const scene = params.get("scene");
+      if (scene === "analyst") controller.devJump("analyst");
+      else if (scene === "epilogue") controller.devJump("epilogue", Number(params.get("choice")) || 3);
+    }
 
     const onKey = (e: KeyboardEvent) => {
-      const k = e.key.toLowerCase();
-      if (k === "a") controller.devJump("analyst");
-      else if (k >= "1" && k <= "4") controller.devJump("epilogue", Number(k) - 1);
-      else return;
+      if (e.key === "ArrowRight") controller.gotoScene(1);
+      else if (e.key === "ArrowLeft") controller.gotoScene(-1);
+      else if (import.meta.env.DEV) {
+        const k = e.key.toLowerCase();
+        if (k === "a") controller.devJump("analyst");
+        else if (k >= "1" && k <= "4") controller.devJump("epilogue", Number(k) - 1);
+        else return;
+      } else return;
       e.preventDefault();
     };
     window.addEventListener("keydown", onKey);
