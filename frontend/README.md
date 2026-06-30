@@ -13,10 +13,30 @@ conventional Vite + React + TypeScript app.
 
 ```bash
 npm install
-npm run dev      # http://localhost:5173
-npm run build    # type-check + production build to dist/
-npm run preview  # serve the production build
+npm run dev          # http://localhost:5173
+npm run dev:tunnel   # dev server + public Cloudflare tunnel (URL printed in logs)
+npm run build        # type-check + production build to dist/
+npm run preview      # serve the production build
 ```
+
+### Public sharing via Cloudflare Tunnel
+
+`npm run dev:tunnel` runs Vite and a free Cloudflare *quick tunnel* together, then
+prints the public URL as a banner in the logs:
+
+```
+────────────────────────────────────────────────────────────────
+  🌍  Публичный URL (Cloudflare Tunnel):
+      https://<random>.trycloudflare.com
+      → проксируется на http://localhost:5173
+────────────────────────────────────────────────────────────────
+```
+
+- Requires `cloudflared` on PATH (`brew install cloudflared`).
+- The orchestrator lives in `scripts/dev-with-tunnel.mjs` (no extra deps).
+- `allowedHosts: true` in `vite.config.ts` lets the tunnel domain reach the dev server.
+- Free quick tunnels get a **new random URL on every restart**. For a stable
+  hostname, use a named tunnel + your own domain instead.
 
 ## Architecture
 

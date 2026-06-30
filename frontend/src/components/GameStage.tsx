@@ -68,19 +68,6 @@ export function GameStage() {
         <div
           style={{
             position: "absolute",
-            top: "4cqw",
-            left: "4.5cqw",
-            fontSize: "2.3cqw",
-            letterSpacing: "0.06cqw",
-            color: "#5fd07a",
-            textShadow: "0 0.3cqw 0 rgba(0,0,0,.7)",
-          }}
-        >
-          LVL 1 · JANITOR
-        </div>
-        <div
-          style={{
-            position: "absolute",
             left: 0,
             right: 0,
             top: "30%",

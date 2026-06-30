@@ -6,6 +6,7 @@
   "description": "The Bet — an interactive pixel-art intro for an edtech 'learn to invest by playing' app.",
   "scripts": {
     "dev": "vite",
+    "dev:tunnel": "node scripts/dev-with-tunnel.mjs",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
     "typecheck": "tsc -b --noEmit"
